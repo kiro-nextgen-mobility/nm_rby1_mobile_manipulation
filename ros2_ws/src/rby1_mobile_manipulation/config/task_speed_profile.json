@@ -1,0 +1,15 @@
+{
+  "base": 2.0,
+  "reach": 2.0,
+  "transport": 2.0,
+  "return": 1.4,
+  "grip_confirm_s": 0.3,
+  "label": "common_stable_20261103",
+  "study": "verification/speed_ablation_20261027/summary.json",
+  "execution_rate": 1.0,
+  "post_motion_settle_s": 0.12,
+  "descent_settle_s": 0.0,
+  "contact_stable_s": 0.12,
+  "handoff_capture_distance_m": 0.25,
+  "rgbd_render_mode": "release"
+}

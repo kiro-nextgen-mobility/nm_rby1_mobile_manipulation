@@ -1,0 +1,18 @@
+{
+  "carry_multiplier": 1.5,
+  "dock_speed_m_s": 0.12,
+  "departure_blend": true,
+  "actual_route_heading": true,
+  "place_rim_clearance_m": 0.13,
+  "torso_drop_m": 0.025,
+  "study_scope": "first_command",
+  "smooth_phase_clock": true,
+  "preplan_docking": true,
+  "force_computation_hz": 500,
+  "unified_motion_speed": true,
+  "navigation_backend": "nav2",
+  "render_hz": 15,
+  "verified_scope": "red can from table1 to pink box at table2, then persistent ready hold",
+  "validated_run": "remoteabl_bj03_fast_lift_fix",
+  "validation_record": "verification/nav2_transfer_20261028/fast_validation.json"
+}

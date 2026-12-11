@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rby1_task_orchestrator</name><version>0.3.0</version>
+  <description>Natural-language composition of existing RBY1 control capabilities.</description>
+  <maintainer email="hyunwookoo13@users.noreply.github.com">RBY1 research</maintainer>
+  <license>AGPL-3.0-only</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend><exec_depend>rby1_interfaces</exec_depend>
+  <exec_depend>rby1_language</exec_depend><exec_depend>rby1_perception</exec_depend>
+  <exec_depend>rby1_semantic_memory</exec_depend><exec_depend>rby1_mobile_manipulation</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

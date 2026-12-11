@@ -1,0 +1,36 @@
+{
+  "source_repository": "https://github.com/tesollodelto/dg3f_b_ros2",
+  "source_commit": "ba1de39026b59b6e009479da2bcbbc08c5d54643",
+  "mode": "visual_only_fixed_fingers",
+  "mesh_count": 16,
+  "triangle_count": 157260,
+  "bounds_m": [
+    [
+      -0.06340141944824669,
+      -0.03900020996709616,
+      -0.10638099410009563
+    ],
+    [
+      0.07651666223757746,
+      0.03880047410008919,
+      0.12848332099559442
+    ]
+  ],
+  "posture_name": "relaxed_open",
+  "finger_joint_positions_deg": {
+    "j_dg_1_1": 0,
+    "j_dg_1_2": 0,
+    "j_dg_1_3": 80,
+    "j_dg_1_4": 15,
+    "j_dg_2_1": 0,
+    "j_dg_2_2": 0,
+    "j_dg_2_3": 80,
+    "j_dg_2_4": 15,
+    "j_dg_3_1": 0,
+    "j_dg_3_2": 0,
+    "j_dg_3_3": 80,
+    "j_dg_3_4": 15
+  },
+  "collision_enabled": false,
+  "added_mass_kg": 0.0
+}

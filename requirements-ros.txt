@@ -1,0 +1,6 @@
+# ROS Humble CPython 3.10; system ROS libraries remain visible via venv.
+rby1-sdk==0.10.0
+numpy==2.2.6
+
+# Offline joint-limited reach checks for the known-table demo.
+scipy==1.15.3

@@ -1,0 +1,47 @@
+{
+  "region_name": "Jinhae (진해)",
+  "resolution_m": 2.0,
+  "width_cells": 7500,
+  "height_cells": 7500,
+  "width_m": 15000.0,
+  "height_m": 15000.0,
+  "center_wgs84": {
+    "lat": 35.153611,
+    "lon": 128.640833
+  },
+  "corners_wgs84": {
+    "top_left": {
+      "lat": 35.22120404465719,
+      "lon": 128.55853240993616
+    },
+    "top_right": {
+      "lat": 35.22120404465719,
+      "lon": 128.7231335900638
+    },
+    "bottom_left": {
+      "lat": 35.086017955342804,
+      "lon": 128.55853240993616
+    },
+    "bottom_right": {
+      "lat": 35.086017955342804,
+      "lon": 128.7231335900638
+    }
+  },
+  "grid_convention": "row 0 = north edge, col 0 = west edge (top-left origin, matches PGM raster order)",
+  "pixel_value_legend": {
+    "0": "OCCUPIED",
+    "255": "FREE",
+    "127": "UNKNOWN (no source data)"
+  },
+  "cell_counts": {
+    "occupied": 40275842,
+    "free": 15974158,
+    "unknown": 0
+  },
+  "projection_note": "Local equirectangular (flat-earth) approximation centered at center_wgs84, valid at this ~15km scale. For cell (row,col) (0-indexed): north_offset_m = (height_cells/2 - 0.5 - row) * resolution_m; east_offset_m = (col - width_cells/2 + 0.5) * resolution_m; lat = center_lat + north_offset_m / meters_per_degree_lat; lon = center_lon + east_offset_m / meters_per_degree_lon. meters_per_degree at center latitude computed via standard NOAA formula.",
+  "meters_per_degree_at_center": {
+    "lat": 110943.36759103449,
+    "lon": 91117.20820207673
+  },
+  "source": "Derived occupancy grid classified from raster chart tiles by color thresholding; no vector/S-57 chart data, no proprietary source code included."
+}

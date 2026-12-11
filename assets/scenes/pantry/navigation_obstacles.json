@@ -1,0 +1,14 @@
+{
+  "obstacles": [
+    {
+      "id": "cleaning_cart",
+      "asset": "SM_SupplyCart_03a.usd",
+      "xy_m": [
+        4.65,
+        -0.7
+      ],
+      "yaw_deg": 90,
+      "fixed": true
+    }
+  ]
+}

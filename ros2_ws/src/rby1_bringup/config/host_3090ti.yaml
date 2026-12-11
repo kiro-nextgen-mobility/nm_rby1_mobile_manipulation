@@ -1,0 +1,13 @@
+# Deployment intent, not a launched parameter set.
+role: simulator_io
+ros_distro: humble
+ros_domain_id: 1
+rmw: rmw_cyclonedds_cpp
+use_sim_time: false
+camera_names: [table1, table2, cart, sink]
+active_camera_names: [table1]
+camera_hz: 1.0
+pixel_stride: 2
+commands_default: false
+sdk_server_port: 50051
+sdk_client_owner: thor

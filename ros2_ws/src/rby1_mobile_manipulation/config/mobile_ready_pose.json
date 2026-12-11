@@ -1,0 +1,22 @@
+{
+  "note": "Natural ready, 2026-10-27: preserve approved shoulder and axial rotations; elbow -130 deg, wrist pitch 80 deg. TCP approximately 0.508 m forward at default torso. Torso neutral remains from torso_z_reference.json.",
+  "torso_joint_positions_rad": [
+    0.00014694547280669212,
+    0.6034010648727417,
+    -1.206419587135315,
+    0.6037898659706116,
+    0.0007075492176227272,
+    -0.000652474700473249
+  ],
+  "torso_height_base_m": 1.1664308075581689,
+  "torso_yaw_offset_rad": 0.0,
+  "right_arm_deg": [
+    0.0,
+    -11.470153531708561,
+    -0.0019464127732110527,
+    -130.0,
+    -0.0006918853646552312,
+    80.0,
+    -6.260754466062501e-06
+  ]
+}

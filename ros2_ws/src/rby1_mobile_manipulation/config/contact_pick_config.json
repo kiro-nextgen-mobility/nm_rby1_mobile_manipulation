@@ -1,0 +1,11 @@
+{
+  "pregrasp_base_xy_m": [0.535, -0.262],
+  "pregrasp_world_z_m": 1.167,
+  "approach_pitch_deg": 75.0,
+  "approach_distance_m": 0.12,
+  "cylinder_radius_m": 0.025,
+  "cylinder_height_m": 0.12,
+  "cylinder_mass_kg": 0.06,
+  "lift_height_m": 0.10,
+  "scope": "Flat-floor fixed-base demonstration with torso Z/yaw and right arm. Manually chosen cylinder grasp; simulation tuning only."
+}

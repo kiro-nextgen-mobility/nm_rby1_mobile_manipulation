@@ -1,0 +1,20 @@
+[workspace]
+name = "rby1-thor-navigation"
+channels = ["https://prefix.dev/robostack-jazzy", "conda-forge"]
+platforms = ["linux-aarch64"]
+
+[dependencies]
+python = "3.14.*"
+ros-jazzy-rmw-cyclonedds-cpp = "*"
+ros-jazzy-rclpy = "7.1.12.*"
+ros-jazzy-nav2-planner = "*"
+ros-jazzy-nav2-controller = "*"
+ros-jazzy-nav2-lifecycle-manager = "*"
+ros-jazzy-nav2-smac-planner = "*"
+ros-jazzy-nav2-regulated-pure-pursuit-controller = "*"
+ros-jazzy-nav2-msgs = "*"
+ros-jazzy-tf2-ros-py = "*"
+ros-jazzy-ros2launch = "*"
+pillow = "*"
+pyyaml = "*"
+numpy = "*"

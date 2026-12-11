@@ -1,0 +1,12 @@
+# Additional dependencies for the fixed-camera two-table demo.
+# Install after the ROS environment and the CUDA-enabled PyTorch build appropriate
+# to the host. The recorded environment used torch2.12.0/torchvision0.27.0.
+-r requirements-ros.txt
+ultralytics==8.4.90
+opencv-python==4.11.0.86
+Pillow==12.3.0
+usd-core==26.8
+osqp==0.6.7.post3
+matplotlib==3.10.3
+PyYAML==6.0.3
+requests>=2.25,<3

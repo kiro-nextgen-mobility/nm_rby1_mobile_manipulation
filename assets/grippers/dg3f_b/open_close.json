@@ -1,0 +1,6 @@
+{
+  "mode": "visual_open_close",
+  "closed_flexion_deg": [100.0, 25.0],
+  "speed_deg_s": 40.0,
+  "note": "Visual finger opening/closing only; no physics, payload, grasped object or hardware commands."
+}

@@ -1,0 +1,8 @@
+string task_id
+string instruction
+---
+bool success
+string pick_query
+string place_query
+string error_code
+string message

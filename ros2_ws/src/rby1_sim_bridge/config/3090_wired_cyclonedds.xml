@@ -1,0 +1,15 @@
+<CycloneDDS>
+  <Domain Id="1">
+    <General>
+      <Interfaces>
+        <NetworkInterface name="enp3s0" presence_required="true"/>
+      </Interfaces>
+      <MaxMessageSize>1400B</MaxMessageSize>
+      <FragmentSize>1280B</FragmentSize>
+    </General>
+    <Internal>
+      <SocketReceiveBufferSize min="16MiB"/>
+      <SocketSendBufferSize min="16MiB"/>
+    </Internal>
+  </Domain>
+</CycloneDDS>

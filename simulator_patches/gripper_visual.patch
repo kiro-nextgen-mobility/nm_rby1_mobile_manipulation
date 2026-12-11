@@ -1,0 +1,51 @@
+--- a/src/rby1_task.py
++++ b/src/rby1_task.py
+@@ -352,6 +352,15 @@
+         if self.gripper_asset_config is not None:
+             self._add_gripper_to_robot(scene.stage)
+ 
++        # Optional project-owned visual tools; independent of the RB gripper driver.
++        import runpy
++        tool_loader = os.path.join(os.path.dirname(self.usd_path), "research_tools", "mount_tools.py")
++        self._research_tools = []
++        if os.path.isfile(tool_loader):
++            self._research_tool_module = runpy.run_path(tool_loader)
++            self._research_tools = self._research_tool_module["mount"](scene.stage, self.robot_prim_path)
++            self._research_tool_stage = scene.stage
++
+         self.rby_robot = RBY1Robot(
+             prim_path=self.robot_prim_path,
+             name="RBY1",
+@@ -495,6 +504,8 @@
+             self._apply_gripper_commands(simulation_time)
+ 
+         self._apply_external_force_ui()
++        if self._research_tools and self.step_counter % 5 == 0:
++            self._research_tool_module["sync"](self._research_tool_stage, self.robot, self._research_tools)
+ 
+         if self.step_counter % 25 == 0:
+             self._apply_visual_goal_request()
+@@ -543,6 +554,12 @@
+             "joint_positions_rad": np.asarray(self.robot.get_joint_positions(
+                 joint_indices=self._joint_indices_np), dtype=float).tolist(),
+         }
++        snapshot["mounted_tools"] = []
++        for tool in getattr(self, "_research_tools", []):
++            from isaacsim.core.utils.stage import get_current_stage
++            prim = get_current_stage().GetPrimAtPath(tool["prim_path"])
++            matrix = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(0)
++            snapshot["mounted_tools"].append(dict(tool, world_transform=np.asarray(matrix).T.tolist()))
+         if hasattr(self, "_research_goal"):
+             prim = self._research_goal_sphere.GetPrim()
+             world_matrix = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(0)
+diff --git a/.gitignore b/.gitignore
+index cd6b773..ded01e3 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -31,3 +31,6 @@ env/
+ # OS
+ .DS_Store
+ Thumbs.db
++
++# Project-generated visual tools, rebuilt from licensed source.
++/assets/research_tools/

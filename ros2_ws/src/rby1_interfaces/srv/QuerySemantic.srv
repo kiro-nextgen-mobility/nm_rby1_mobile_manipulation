@@ -1,0 +1,8 @@
+string[] object_ids
+string[] labels
+string frame_id
+---
+bool success
+rby1_interfaces/ObjectObservation[] objects
+string error_code
+string message

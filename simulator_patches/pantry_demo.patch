@@ -1,0 +1,243 @@
+diff --git a/docker/run.sh b/docker/run.sh
+index f8d6c77..60a7c39 100755
+--- a/docker/run.sh
++++ b/docker/run.sh
+@@ -207,7 +207,7 @@ echo ""
+ # Simulator settings (see README "Run options"), passed only when set on the host.
+ RBY1_ENV_ARGS=()
+ for var in RBY1_SERVO_PROFILE RBY1_FF_DELAY RBY1_PHYSICS_DEVICE RBY1_FRICTION_MODEL RBY1_FRICTION_VELOCITY_EPS \
+-           RBY1_PD_VELOCITY_WINDOW RBY1_UDP_INLINE_RECV RBY1_TIMING_LOG RBY1_REALTIME; do
++           RBY1_PD_VELOCITY_WINDOW RBY1_UDP_INLINE_RECV RBY1_TIMING_LOG RBY1_REALTIME RBY1_GRIP_FORCE_HZ; do
+     if [[ -n "${!var:-}" ]]; then
+         RBY1_ENV_ARGS+=(-e "${var}=${!var}")
+     fi
+diff --git a/src/rby1_robot.py b/src/rby1_robot.py
+index 94a31c7..15df2cd 100644
+--- a/src/rby1_robot.py
++++ b/src/rby1_robot.py
+@@ -34,8 +34,8 @@ MECANUM_ROLLER_TARGET_VELOCITY = 0.0
+ MODEL_A_EXTRA_GEOMETRY_PRIM_PATH_EXPR = "/World/RBY1/base/collisions/mesh_.*/cylinder"
+ MODEL_A_EXTRA_GEOMETRY_MATERIAL_CONFIG = {
+     "prim_path": "/World/Physics_Materials/model_a_extra_geometry_material",
+-    "dynamic_friction": 0.3,
+-    "static_friction": 0.3,
++    "dynamic_friction": 0.0,
++    "static_friction": 0.0,
+     "restitution": 0.0,
+ }
+ 
+@@ -83,6 +83,11 @@ class RBY1Robot(SingleArticulation):
+     def initialize(self, physics_sim_view: omni.physics.tensors.SimulationView = None) -> None:
+         SingleArticulation.initialize(self, physics_sim_view=physics_sim_view)
+ 
++        self._base = SingleRigidPrim(
++            prim_path=self.base_prim_path, name=self.name + "_base_frame_probe"
++        )
++        self._base.initialize(physics_sim_view=physics_sim_view)
++
+         # USD is fully spawned at initialize() time, so the rigid prims are safe to create.
+         self._torso_5 = SingleRigidPrim(
+             prim_path=self.prim_path + "/link_torso_5",
+@@ -249,6 +254,9 @@ class RBY1Robot(SingleArticulation):
+                 self._configure_revolute_joint(prim)
+ 
+     def _configure_revolute_joint(self, prim) -> None:
++        # Project contact hands have independently tuned torque-limited drives.
++        if prim.GetAttribute('research:fingerDrive').Get():
++            return
+         joint = UsdPhysics.RevoluteJoint(prim)
+         if not joint:
+             carb.log_warn(f"[RBY1Robot] Failed to retrieve RevoluteJoint at: {prim.GetPath()}")
+diff --git a/src/rby1_task.py b/src/rby1_task.py
+index b6df3cd..f921f93 100644
+--- a/src/rby1_task.py
++++ b/src/rby1_task.py
+@@ -14,7 +14,7 @@ from isaacsim.core.api.scenes.scene import Scene
+ from isaacsim.core.api.tasks import BaseTask
+ from isaacsim.core.utils.rotations import quat_to_rot_matrix
+ from isaacsim.core.utils.stage import add_reference_to_stage
+-from pxr import Gf, Sdf, UsdPhysics
++from pxr import Gf, Sdf, UsdPhysics, UsdGeom
+ 
+ from config import (
+     COMMAND_DELAY_TICKS,
+@@ -352,11 +352,23 @@ class RBY1Task(BaseTask):
+         if self.gripper_asset_config is not None:
+             self._add_gripper_to_robot(scene.stage)
+ 
++        # Optional project-owned visual tools; independent of the RB gripper driver.
++        import runpy
++        tool_loader = os.path.join(os.path.dirname(self.usd_path), "research_tools", "mount_tools.py")
++        self._research_tools = []
++        if os.path.isfile(tool_loader):
++            self._research_tool_module = runpy.run_path(tool_loader)
++            self._research_tools = self._research_tool_module["mount"](scene.stage, self.robot_prim_path)
++            self._research_tool_module["mount_workcell"](scene.stage)
++            self._research_tool_stage = scene.stage
++
++        start_position,start_orientation=(self._research_tool_module['robot_start_pose']()
++            if os.path.isfile(tool_loader) else (np.zeros(3),np.array([1.,0.,0.,0.])))
+         self.rby_robot = RBY1Robot(
+             prim_path=self.robot_prim_path,
+             name="RBY1",
+-            position=np.array([0.0, 0.0, 0.0]),
+-            orientation=np.array([1.0, 0.0, 0.0, 0.0]),
++            position=start_position,
++            orientation=start_orientation,
+             robot_model=self.robot_model,
+         )
+         self.robot = scene.add(self.rby_robot)
+@@ -368,6 +380,20 @@ class RBY1Task(BaseTask):
+         self.robot.set_solver_position_iteration_count(4)
+         self.robot.set_solver_velocity_iteration_count(1)
+ 
++        # Visual-only fixed World target; no collision or rigid-body API.
++        goal_file = os.path.join(os.path.dirname(self.usd_path), "right_ee_goal.json")
++        if os.path.isfile(goal_file):
++            with open(goal_file) as stream:
++                goal = json.load(stream)
++            UsdGeom.Xform.Define(scene.stage, "/World/Targets")
++            sphere = UsdGeom.Sphere.Define(scene.stage, goal["prim_path"])
++            sphere.CreateRadiusAttr(float(goal["radius_m"]))
++            sphere.CreateDisplayColorAttr([Gf.Vec3f(*goal["color_rgb"])])
++            UsdGeom.XformCommonAPI(sphere).SetTranslate(Gf.Vec3d(*goal["position_m"]))
++            self._research_goal = goal
++            self._research_goal_sphere = sphere
++            print(f"[ResearchGoal] Loaded fixed visual sphere: {goal}")
++
+     def _add_gripper_to_robot(self, stage) -> None:
+         """Compose the selected gripper into the robot articulation and mount it."""
+         if self.gripper_asset_config is None:
+@@ -473,7 +499,9 @@ class RBY1Task(BaseTask):
+         self._timing["udp_wait" if self.udp_bridge is not None else "state"] += t_command - t_start
+ 
+         # External PD torque → max_efforts clipping → expand to the full Isaac Sim DOF buffer.
+-        self.robot.set_joint_efforts(self._compute_reordered_efforts())
++        self.robot.set_joint_efforts(self._compute_reordered_efforts()[self.joint_indices], joint_indices=self.joint_indices)
++        if self._research_tools and 'physics_step' in self._research_tool_module:
++            self._research_tool_module['physics_step'](self.robot)
+         self._timing["effort"] += time.perf_counter() - t_command
+ 
+         # Optional sim gripper bridge.
+@@ -481,7 +509,12 @@ class RBY1Task(BaseTask):
+             self._apply_gripper_commands(simulation_time)
+ 
+         self._apply_external_force_ui()
++        if self._research_tools and self.step_counter % 5 == 0:
++            self._research_tool_module["sync"](self._research_tool_stage, self.robot, self._research_tools)
+ 
++        if self.step_counter % 10 == 0:
++            self._apply_visual_goal_request()
++            self._write_frame_snapshot(simulation_time)
+         if self.step_counter % 500 == 0:
+             now_wall = time.monotonic()
+             wall_dt = now_wall - self._last_log_wall_time
+@@ -491,6 +524,66 @@ class RBY1Task(BaseTask):
+             self._last_log_wall_time = now_wall
+             self._last_log_sim_time = simulation_time
+ 
++    def _apply_visual_goal_request(self) -> None:
++        """Optional one-shot visual target placement, applied on the simulation thread."""
++        request = "/tmp/rby1_visual_goal_request.json"
++        if not hasattr(self, "_research_goal_sphere") or not os.path.isfile(request):
++            return
++        with open(request) as stream:
++            position = np.asarray(json.load(stream)["position_m"], dtype=float)
++        if position.shape != (3,) or not np.all(np.isfinite(position)):
++            raise ValueError("Visual target position must contain three finite numbers")
++        prim = self._research_goal_sphere.GetPrim()
++        parent_world = UsdGeom.Xformable(prim.GetParent()).ComputeLocalToWorldTransform(0)
++        local_position = parent_world.GetInverse().Transform(Gf.Vec3d(*position))
++        # GUI edits can create a non-common transform stack; replace it explicitly.
++        UsdGeom.Xformable(prim).MakeMatrixXform().Set(Gf.Matrix4d(1).SetTranslate(local_position))
++        os.remove(request)
++
++    def _write_frame_snapshot(self, simulation_time: float) -> None:
++        """Read live PhysX poses and joints together for host-side FK verification."""
++        frames = {}
++        for name, rigid in (("base", self.robot.base),
++                            ("link_torso_5", self.robot.torso_5),
++                            ("link_right_arm_6", self.robot.link_right_arm_6)):
++            position, quaternion = rigid.get_world_pose()
++            transform = np.eye(4)
++            transform[:3, :3] = quat_to_rot_matrix(quaternion)
++            transform[:3, 3] = position
++            frames[name] = transform.tolist()
++        snapshot = {
++            "wall_time_unix": time.time(), "simulation_time_s": simulation_time,
++            "source": "PhysX SingleRigidPrim.get_world_pose",
++            "world_transforms": frames,
++            "joint_names": list(self.model_config.cpp_joint_names),
++            "joint_positions_rad": np.asarray(self.robot.get_joint_positions(
++                joint_indices=self._joint_indices_np), dtype=float).tolist(),
++        }
++        snapshot["mounted_tools"] = []
++        for tool in getattr(self, "_research_tools", []):
++            from isaacsim.core.utils.stage import get_current_stage
++            prim = get_current_stage().GetPrimAtPath(tool["prim_path"])
++            matrix = (np.asarray(tool['world_transform']).T if tool.get('mode') == 'physical_articulated'
++                      else UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(0))
++            snapshot["mounted_tools"].append(dict(tool, world_transform=np.asarray(matrix).T.tolist()))
++        if hasattr(self, "_research_goal"):
++            prim = self._research_goal_sphere.GetPrim()
++            world_matrix = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(0)
++            snapshot["visual_goal"] = {
++                "prim_path": str(prim.GetPath()),
++                "world_position_m": list(world_matrix.ExtractTranslation()),
++                "radius_m": UsdGeom.Sphere(prim).GetRadiusAttr().Get(),
++                "collision_enabled": prim.HasAPI(UsdPhysics.CollisionAPI),
++                "rigid_body_enabled": prim.HasAPI(UsdPhysics.RigidBodyAPI),
++            }
++        temporary = "/tmp/rby1_frame_snapshot.json.tmp"
++        with open(temporary, "w") as stream:
++            json.dump(snapshot, stream)
++        os.replace(temporary, "/tmp/rby1_frame_snapshot.json")
++        shared="/dev/shm/rby1_frame_snapshot.json"
++        with open(shared+".tmp","w") as stream:json.dump(snapshot,stream)
++        os.replace(shared+".tmp",shared)
++
+     def consume_timing(self, steps: int = 500) -> dict[str, float]:
+         """Mean time per step [ms] of the task's parts since the last call (for Simulation's timing log)."""
+         out = {k: 1e3 * v / steps for k, v in self._timing.items()}
+@@ -913,6 +1006,10 @@ class RBY1Task(BaseTask):
+ 
+         self._initialize_pd_controller()
+         self._set_default_robot_state()
++        if getattr(self, '_research_tools', []):
++            reset_tools = self._research_tool_module.get('reset')
++            if reset_tools is not None:
++                reset_tools(self._research_tool_stage, self.robot, self._research_tools)
+ 
+     def _initialize_pd_controller(self) -> None:
+         """Create the PD controller using per-joint gains (C++ model DOF order)."""
+diff --git a/src/simulation.py b/src/simulation.py
+index 88e8123..2164061 100644
+--- a/src/simulation.py
++++ b/src/simulation.py
+@@ -133,7 +133,7 @@ class Simulation:
+                 "solver_type": 0,
+                 # One articulation: the CPU pipeline avoids a GPU->CPU sync on every state read in the 2 ms loop.
+                 "use_gpu_pipeline": physics_device == "gpu",
+-                "enable_scene_query_support": False,
++                "enable_scene_query_support": True,
+                 "use_fabric": True,
+             },
+             **({"device": "cpu"} if physics_device == "cpu" else {}),
+@@ -261,9 +261,17 @@ class Simulation:
+         if self.world.is_playing():
+             # Isaac lockstep: World.step(render=False) drives one physics step and the task pre_step.
+             if not self._timing_log:
++                perf_start=time.perf_counter()
+                 self.world.step(render=False)
++                perf_step=time.perf_counter()
+                 self.task.post_physics_step(self._physics_dt)
++                perf_post=time.perf_counter()
+                 self._render_if_due()
++                perf_end=time.perf_counter()
++                if os.path.exists('/tmp/rby1_performance_enabled') and perf_end-perf_start>.01:
++                    import json
++                    with open('/tmp/rby1_step_timing.jsonl','a') as log:
++                        log.write(json.dumps({'wall_time_unix':time.time(),'step_s':perf_step-perf_start,'post_s':perf_post-perf_step,'render_s':perf_end-perf_post,'total_s':perf_end-perf_start})+'\n')
+                 self._pace_realtime()
+                 return
+             t0 = time.perf_counter()

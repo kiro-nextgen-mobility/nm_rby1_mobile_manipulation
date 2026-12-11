@@ -1,0 +1,15 @@
+# On-demand existing RGB-D inference. Duplicate IDs are immutable.
+string request_id
+string[] camera_ids
+string pick_label
+string place_label
+uint32 min_frames
+float64 max_observation_age_s
+---
+bool success
+string observation_id
+rby1_interfaces/ObservationBatch[] observations
+string artifact_uri
+string artifact_sha256
+string error_code
+string message

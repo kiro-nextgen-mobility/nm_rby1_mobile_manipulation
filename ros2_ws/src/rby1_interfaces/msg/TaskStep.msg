@@ -1,0 +1,9 @@
+uint8 PICK_PLACE=1
+uint8 COLLECT_FRUITS=2
+string step_id
+string instruction
+uint8 operation
+string[] pick_object_ids
+string place_object_id
+string source_station_id
+string destination_station_id

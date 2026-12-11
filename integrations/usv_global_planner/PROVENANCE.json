@@ -1,0 +1,101 @@
+{
+  "source_repository": "https://github.com/hyunwookoo13/usv-colreg-navigation",
+  "source_commit": "827494080d036745d7374445970ce3af56e1eb98",
+  "source_subdirectory": "nex1_global_path_planner",
+  "source_worktree_path": "../USV_COLREG_Integrated_2026-10-14/nex1_global_path_planner",
+  "source_files_changed_from_commit": true,
+  "source_logic_unchanged": true,
+  "license_declared_in_package_xml": "Proprietary",
+  "standalone_license_file_found": false,
+  "license_note": "The source snapshot originally declared Proprietary. For this bundled distribution, the project rights holder explicitly confirmed publication and license authority on 2026-12-11 and grants AGPL-3.0-only. This does not assert a license change to any other repository or unbundled source.",
+  "scope": "Three existing ROS-independent core translation units and public headers plus original loader metadata. Large sample map, unrelated ROS node and research reports excluded. Project-owned minimal CMake recreates the same core target and compile definition; original upstream CMake is preserved separately.",
+  "files": [
+    {
+      "path": "include/global_path_planner.hpp",
+      "sha256": "e05317ba8a30a79d486cb3475800270b0c988ae051615c5d7563421c270787da"
+    },
+    {
+      "path": "include/map_loader.hpp",
+      "sha256": "ba4bb701d56a6809f95f212cb57bd19e1f30843384cfdde8a28e22c21bbe3dad"
+    },
+    {
+      "path": "include/usv_logic.hpp",
+      "sha256": "76d043065b1c4e8ea8b03276d1ec101f29aa6031378fe30fd37bb20d044647b7"
+    },
+    {
+      "path": "src/global_path_planner.cpp",
+      "sha256": "c6503ab7b2cfa382d5f7bc600230f45ad6a48b855752aa0e3c7a9005ad194ec3"
+    },
+    {
+      "path": "src/map_loader.cpp",
+      "sha256": "2771e9fa43a660bd3ae8dda0a21be4967723b8aada9c0861cfcdf6eea3274f14"
+    },
+    {
+      "path": "src/usv_logic.cpp",
+      "sha256": "43efe5938ba0ceeeffd2ad871e21587c95f6649de77239859f89d7ad98462834"
+    },
+    {
+      "path": "src/map.json",
+      "sha256": "3c678542df34a6e0a66bf6cc4950fb3efe0eba6c5cd4efeeb387aecc4cabf61a"
+    },
+    {
+      "path": "package.xml",
+      "sha256": "ddae2f5d12b507e3e8a26ee4c172581693ab98809f2b0db997fe87dca8c11c7c",
+      "local_overlay": {
+        "source_record": "AGPL-3.0-only publication grant with explicit project rights-holder confirmation, 2026-12-11",
+        "sha256": "57b0952dcc4d0858bb0941ace7f7d11e3137ff0cd3847bff60b887151a8237a7"
+      },
+      "previous_local_overlays": [
+        {
+          "source_record": "Publication contact metadata cleanup, 2026-12-11",
+          "sha256": "fbe8ccb5672b4b9716f9a50d60ddfa31f58339741004fad3ae9d987c7ee4fce3"
+        }
+      ]
+    },
+    {
+      "path": "CMakeLists.upstream.txt",
+      "original_relative_path": "CMakeLists.txt",
+      "sha256": "055335a5cf50cbfa25838ae07ee87c816bd86fcddd78eb7cbff1dfee41d84009"
+    }
+  ],
+  "project_owned_build_wrapper": {
+    "path": "upstream/CMakeLists.txt",
+    "sha256": "eee9e333822f06c1328af211ee45bb867259563a20c15c6054c0175f28851721",
+    "behavior": "Same three translation units, C++17 without GNU extensions, OpenCV core/imgcodecs/imgproc, nlohmann_json and NEX1_GLOBAL_CORE_ONLY=1. No ROS node/examples/sample-map build."
+  },
+  "publication_metadata_edits": {
+    "date": "2026-12-11",
+    "scope": "Current distribution license metadata and installation notices only; source algorithms, original source hashes and earlier metadata overlays are preserved."
+  },
+  "distribution_license_scope": {
+    "project_owned_adapter_and_build_wrappers": "AGPL-3.0-only",
+    "bundled_planner_core_headers_and_metadata": "AGPL-3.0-only, explicitly authorized by the project rights holder",
+    "license_file": "upstream/LICENSE",
+    "notice_file": "upstream/NOTICE",
+    "notice": "../../THIRD_PARTY_NOTICES.md"
+  },
+  "publication_license_confirmation": {
+    "date": "2026-12-11",
+    "authority": "Explicit project rights-holder confirmation",
+    "original_snapshot_license": "Proprietary",
+    "current_bundled_distribution_license": "AGPL-3.0-only",
+    "copyright_notice": "Copyright (c) 2026 RBY1 Project contributors"
+  },
+  "publication_added_files": [
+    {
+      "path": "upstream/LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "upstream/NOTICE",
+      "sha256": "03cc65136b7d41ff21de3ddaefcb4cf716ebd1b5183a0c3468f53274c8ecfe7d"
+    }
+  ],
+  "previous_publication_metadata_edits": {
+    "date": "2026-12-11",
+    "paths": [
+      "upstream/package.xml"
+    ],
+    "scope": "Maintainer contact only; C++ logic, original author/license notices, and original source hashes unchanged. local_overlay identifies the published package metadata."
+  }
+}

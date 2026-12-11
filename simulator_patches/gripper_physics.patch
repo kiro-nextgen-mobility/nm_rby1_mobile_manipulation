@@ -1,0 +1,35 @@
+--- a/src/rby1_robot.py
++++ b/src/rby1_robot.py
+@@ -254,6 +254,9 @@
+                 self._configure_revolute_joint(prim)
+ 
+     def _configure_revolute_joint(self, prim) -> None:
++        # Project contact hands have independently tuned torque-limited drives.
++        if prim.GetAttribute('research:fingerDrive').Get():
++            return
+         joint = UsdPhysics.RevoluteJoint(prim)
+         if not joint:
+             carb.log_warn(f"[RBY1Robot] Failed to retrieve RevoluteJoint at: {prim.GetPath()}")
+--- a/src/rby1_task.py
++++ b/src/rby1_task.py
+@@ -558,7 +558,8 @@
+         for tool in getattr(self, "_research_tools", []):
+             from isaacsim.core.utils.stage import get_current_stage
+             prim = get_current_stage().GetPrimAtPath(tool["prim_path"])
+-            matrix = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(0)
++            matrix = (np.asarray(tool['world_transform']).T if tool.get('mode') == 'physical_articulated'
++                      else UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(0))
+             snapshot["mounted_tools"].append(dict(tool, world_transform=np.asarray(matrix).T.tolist()))
+         if hasattr(self, "_research_goal"):
+             prim = self._research_goal_sphere.GetPrim()
+@@ -997,6 +998,10 @@
+ 
+         self._initialize_pd_controller()
+         self._set_default_robot_state()
++        if getattr(self, '_research_tools', []):
++            reset_tools = self._research_tool_module.get('reset')
++            if reset_tools is not None:
++                reset_tools(self._research_tool_stage, self.robot, self._research_tools)
+ 
+     def _initialize_pd_controller(self) -> None:
+         """Create the PD controller using per-joint gains (C++ model DOF order)."""

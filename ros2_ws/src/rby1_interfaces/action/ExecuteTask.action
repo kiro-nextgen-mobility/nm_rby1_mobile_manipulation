@@ -1,0 +1,10 @@
+string request_id
+string instruction
+---
+bool success
+string execution_id
+string error_code
+string message
+string artifact_uri
+---
+rby1_interfaces/TaskStatus status

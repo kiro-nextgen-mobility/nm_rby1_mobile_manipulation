@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+ <name>rby1_sim_bridge</name><version>0.1.0</version>
+ <description>Existing Isaac IO with preserved camera and JSON wire contracts.</description>
+ <maintainer email="hyunwookoo13@users.noreply.github.com">RBY1 research</maintainer>
+ <license>AGPL-3.0-only</license><buildtool_depend>ament_python</buildtool_depend>
+ <exec_depend>rclpy</exec_depend><exec_depend>ament_index_python</exec_depend>
+ <exec_depend>sensor_msgs</exec_depend><exec_depend>std_msgs</exec_depend>
+ <exec_depend>python3-numpy</exec_depend><test_depend>python3-pytest</test_depend>
+ <export><build_type>ament_python</build_type></export>
+</package>

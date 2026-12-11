@@ -1,0 +1,11 @@
+{
+  "site": "pantry_20261023",
+  "map_yaml": "pantry_map.yaml",
+  "map_yaml_sha256": "172451418df789c9ae6256ec4db87dbc03f25cc513da6b9a985b15349a77c4dd",
+  "image_sha256": "1d84c9c27fe9a8181225112921ac568a641a012a5fe46faced705e478495be02",
+  "validation": "validation.json",
+  "validation_sha256": "56fd706fac80b2cfc55e3f36aed4a3cdef9847d7a46014be25fd4e7bf939e88f",
+  "map_from_world_xyyaw": [0.0, 0.0, 0.0],
+  "drive_axle_offset_base_m": [0.228, 0.0],
+  "scope": "Explicit original Isaac occupancy-map registration and nine saved raster anchors; not a new live map survey"
+}

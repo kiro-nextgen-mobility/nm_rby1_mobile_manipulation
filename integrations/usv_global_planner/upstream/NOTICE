@@ -1,0 +1,17 @@
+RBY1 bundled global path planner
+Copyright (c) 2026 RBY1 Project contributors
+
+This bundled distribution is licensed under the GNU Affero General Public
+License, version 3 only (AGPL-3.0-only). See LICENSE in this directory.
+
+Source origin: hyunwookoo13/usv-colreg-navigation,
+commit 827494080d036745d7374445970ce3af56e1eb98,
+nex1_global_path_planner.
+
+The original snapshot declared Proprietary. The project rights holder confirmed
+authority to publish and license this bundled code on 2026-12-11 and authorized
+its AGPL-3.0-only distribution. This notice does not change the license of
+unbundled files or assert a change to the source repository as a whole.
+
+Original source hashes and current metadata overlays are recorded in
+../PROVENANCE.json. The planning algorithm is unchanged by this license update.

@@ -1,0 +1,14 @@
+{
+  "schedule": [
+    0.0,
+    0.27324682819683765,
+    -0.5162901593347752,
+    -0.05870659684976328,
+    0.6271615872645723,
+    0.3135466210250682,
+    -0.490149880830412,
+    -0.24180740441098286
+  ],
+  "scope": "Joint timing prior only; exact approved ready joints unchanged. Per-episode interpolated hand/box and torso checks are mandatory. Torso uses common progress.",
+  "source": "verification/compact_return_20261028/plan.json"
+}

@@ -1,0 +1,137 @@
+{
+  "scope": "Existing historical demonstration files, not new robot executions. Source movie bytes preserved.",
+  "demos": [
+    {
+      "id": "short",
+      "title": "단거리 캔 옮기기",
+      "date": "2026-11-04",
+      "path": "docs/media/RBY1_Short_Common_20261104.mp4",
+      "sha256": "6711b68ec017bdc187ec8cfa3af66368575498ebe83c85521fbf0aa388173853",
+      "size_bytes": 16309503,
+      "duration_s": 59.534,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "15/1"
+        }
+      ],
+      "preview": "docs/assets/demos/short.jpg",
+      "preview_time_s": 30.0,
+      "scope": "Local Isaac Sim demonstration",
+      "source_video_reencoded": false
+    },
+    {
+      "id": "two-tables",
+      "title": "두 테이블 연속 운반",
+      "date": "2026-11-04",
+      "path": "docs/media/RBY1_Long_Common_20261104.mp4",
+      "sha256": "910b57a23eb95077f58634724d53423264a3edbf72bb282a6f2057921a169ccf",
+      "size_bytes": 81925439,
+      "duration_s": 198.8,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "15/1"
+        }
+      ],
+      "preview": "docs/assets/demos/two-tables.jpg",
+      "preview_time_s": 100.0,
+      "scope": "Local Isaac Sim demonstration",
+      "source_video_reencoded": false
+    },
+    {
+      "id": "cart-sink",
+      "title": "카트 투입과 싱크대 정리",
+      "date": "2026-11-04",
+      "path": "docs/media/RBY1_Cart_Sink_Common_20261104.mp4",
+      "sha256": "ffae11c45fa947eecdf378015c91296d38b82cfd94068fd3eae169b5643e4e8a",
+      "size_bytes": 57108972,
+      "duration_s": 218.134,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "15/1"
+        }
+      ],
+      "preview": "docs/assets/demos/cart-sink.jpg",
+      "preview_time_s": 180.0,
+      "scope": "Edited combination of cart and follow-up fruit executions",
+      "source_video_reencoded": false
+    },
+    {
+      "id": "whole-body",
+      "title": "베이스·몸통·팔 협응",
+      "date": "2026-11-04",
+      "path": "docs/media/RBY1_Whole_Body_Reach_20261104.mp4",
+      "sha256": "db093ce2e93cec36b76cb3a2293af99b0d8490a61391211f95682eb70abcff4e",
+      "size_bytes": 12307495,
+      "duration_s": 53.334,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "15/1"
+        }
+      ],
+      "preview": "docs/assets/demos/whole-body.jpg",
+      "preview_time_s": 27.0,
+      "scope": "Local whole-body reaching demonstration",
+      "source_video_reencoded": false
+    },
+    {
+      "id": "moving-hand",
+      "title": "움직이는 손 위 사과 파지",
+      "date": "2026-11-17",
+      "path": "docs/media/RBY1_Moving_Hand_Apple_20261117.mp4",
+      "sha256": "516ed2b05295a5a3627724f194ccd20898275ed429c43bb62f2f294d4e9dc8d4",
+      "size_bytes": 4007355,
+      "duration_s": 14.067,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "15/1"
+        }
+      ],
+      "preview": "docs/assets/demos/moving-hand.jpg",
+      "preview_time_s": 6.5,
+      "scope": "Local diagnostic; hand continues moving; not a Thor/hardware verification",
+      "source_video_reencoded": false
+    },
+    {
+      "id": "rolling-apple",
+      "title": "굴러가는 사과 추적·파지",
+      "date": "2026-11-17",
+      "path": "docs/media/RBY1_Rolling_Apple_Grasp_20261117.mp4",
+      "sha256": "42f92b2875b6928843db302cb2f47522c6e5545d029e01e7f76ea241900a00e1",
+      "size_bytes": 4509367,
+      "duration_s": 16.934,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "15/1"
+        }
+      ],
+      "preview": "docs/assets/demos/rolling-apple.jpg",
+      "preview_time_s": 10.0,
+      "scope": "Local diagnostic; labelled same-episode RViz replay; explicit spherical collision approximation",
+      "source_video_reencoded": false
+    }
+  ]
+}

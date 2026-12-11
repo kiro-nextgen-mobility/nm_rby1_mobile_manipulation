@@ -1,0 +1,37 @@
+{
+  "enabled": true,
+  "scope": "Camera-matched fixed-base blue pick after red→pink; no automatic stance alignment in normal task",
+  "source_camera": "table2",
+  "usd_table_id": "table1",
+  "camera_reference_center_world_m": [
+    1.638006480642705,
+    1.861563152446247,
+    0.7827447902325255
+  ],
+  "maximum_camera_center_deviation_m": 0.025,
+  "camera_reference_axis_world": [
+    0.7404017499448241,
+    0.6721645993941083,
+    0.0
+  ],
+  "maximum_camera_axis_deviation_deg": 8.0,
+  "work_pose": [
+    1.97,
+    1.7,
+    3.141592653589793
+  ],
+  "pick_knee_candidates_deg": [
+    50.0
+  ],
+  "approach_tilt_deg": 5.0,
+  "minimum_elbow_flexion_deg": 25.0,
+  "source_torso_time_scale": 1.8,
+  "object_target_policy": "Freeze actual camera-derived centre; hold attained base; validate approach/descent/lift/carry before blue arm actuation; layout adjustment required if infeasible.",
+  "validation_reference": "verification/fixed_base_blue_20261030/offline_refined/offline_results.json",
+  "validation_status": "verified_fresh_forward_nav_20261030_05",
+  "physical_validation_reference": "verification/forward_nav_20261030/run05_independent_audit.json",
+  "normal_base_policy": "Hold actual attained red-place base; work_pose is not a normal-task alignment goal",
+  "axis_window_policy": "Eligibility for trying posture hints only; preserve the actual frozen camera centre/orientation and require the complete fixed-base collision/IK preflight before either arm moves. This tolerance does not certify every angle in the window.",
+  "axis_window_validation_reference": "verification/forward_transit_20261030/blue_axis_window_preflight.json",
+  "physical_validation_scope": "One fresh two-command execution; mandatory full per-target preflight, not certification of every angle in the hint-selection window"
+}

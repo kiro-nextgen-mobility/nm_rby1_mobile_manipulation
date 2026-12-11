@@ -1,0 +1,7 @@
+{
+  "orientation_reference_speed_rad_s": 0.15,
+  "orientation_reference_acceleration_rad_s2": 0.30,
+  "orientation_tolerance_deg": 1.0,
+  "position_tolerance_m": 0.005,
+  "goal_pose_convention": "World pose of ee_right; virtual grasp frame coincides with ee_right until a tool transform is calibrated."
+}

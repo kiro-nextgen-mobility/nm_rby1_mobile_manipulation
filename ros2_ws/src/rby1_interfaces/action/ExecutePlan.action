@@ -1,0 +1,14 @@
+string request_id
+string task_id
+string lease_token
+rby1_interfaces/TaskPlan plan
+---
+bool success
+bool holding_object
+bool placement_verified
+bool ready_verified
+string error_code
+string message
+string artifact_uri
+---
+rby1_interfaces/TaskStatus status

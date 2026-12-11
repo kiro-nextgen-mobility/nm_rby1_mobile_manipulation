@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "root": "/World/PantryCartStation",
+  "camera": {
+    "path": "/World/PantryCartStation/WallD455/Camera",
+    "position_world_m": [4.40, -0.70, 1.90],
+    "wall_anchor_world_m": [2.54, -0.75, 2.02],
+    "resolution_wh": [960, 720],
+    "requested_rate_hz": 15,
+    "transport_path": "/dev/shm/rby1_cart_rgbd_v1"
+  },
+  "cart_root": "/World/Pantry/NavigationObstacles/cleaning_cart",
+  "native_mesh": "/World/Pantry/NavigationObstacles/cleaning_cart/Asset/SM_SupplyCart_03a",
+  "disabled_envelope": "/World/Pantry/NavigationObstacles/cleaning_cart/ConservativeCollision",
+  "target_semantics": "LEFT open trash bin only; RIGHT solid tray is excluded",
+  "qa_nominal_opening_bounds_xy_m": [[4.22, -0.88], [4.60, -0.49]],
+  "qa_nominal_floor_height_m": 0.195,
+  "qa_nominal_rim_height_m": 0.86,
+  "fixed": true,
+  "scope": "Nominal geometry is configuration/QA only, never substituted for camera-derived place target"
+}

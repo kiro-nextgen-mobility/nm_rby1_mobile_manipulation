@@ -1,0 +1,3 @@
+[submodule "rby1-sim-isaac"]
+	path = vendor/rby1-sim-isaac
+	url = https://github.com/RainbowRobotics/rby1-sim-isaac.git

@@ -1,0 +1,18 @@
+{
+  "name": "relaxed_open",
+  "description": "Project visual ready posture; upright fingers with gently curved tips, not a manufacturer home calibration.",
+  "joint_positions_deg": {
+    "j_dg_1_1": 0,
+    "j_dg_1_2": 0,
+    "j_dg_1_3": 80,
+    "j_dg_1_4": 15,
+    "j_dg_2_1": 0,
+    "j_dg_2_2": 0,
+    "j_dg_2_3": 80,
+    "j_dg_2_4": 15,
+    "j_dg_3_1": 0,
+    "j_dg_3_2": 0,
+    "j_dg_3_3": 80,
+    "j_dg_3_4": 15
+  }
+}

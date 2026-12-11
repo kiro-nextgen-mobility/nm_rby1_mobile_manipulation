@@ -1,0 +1,5 @@
+rby1_skill_coordinator:
+  ros__parameters:
+    use_sim_time: false
+    enable_motion: false
+    target_max_age_s: 7.0

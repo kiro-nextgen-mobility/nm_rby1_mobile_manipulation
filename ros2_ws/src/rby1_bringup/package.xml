@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<package format="3"><name>rby1_bringup</name><version>0.3.0</version>
+<description>Host profiles, contract inspection and simulator IO launch.</description>
+<maintainer email="hyunwookoo13@users.noreply.github.com">RBY1 research</maintainer>
+<license>AGPL-3.0-only</license><buildtool_depend>ament_python</buildtool_depend>
+<exec_depend>ament_index_python</exec_depend><exec_depend>launch</exec_depend><exec_depend>launch_ros</exec_depend>
+<exec_depend>rby1_interfaces</exec_depend><exec_depend>rby1_sim_bridge</exec_depend>
+<export><build_type>ament_python</build_type></export></package>

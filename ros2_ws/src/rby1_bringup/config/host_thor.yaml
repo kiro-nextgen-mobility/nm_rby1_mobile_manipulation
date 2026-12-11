@@ -1,0 +1,15 @@
+# Deployment intent. Thor implementation must verify each executable before adding a launch.
+role: task_runtime
+ros_distro: jazzy
+ros_domain_id: 1
+rmw: rmw_cyclonedds_cpp
+use_sim_time: false
+# Set RBY1_SDK_ADDRESS in the machine-local Thor environment.
+sdk_address: ""
+wired_interface: enP2p1s0
+wired_only: true
+allow_wifi_fallback: false
+control_send_period_s: 0.02
+state_max_age_upper_s: 0.5
+adaptive_descend_max_measurement_age_s: 0.25
+head_camera_used: false

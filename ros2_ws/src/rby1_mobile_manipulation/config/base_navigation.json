@@ -1,0 +1,54 @@
+{
+  "minimum_clearance_m": 0.65,
+  "inflation_radius_m": 0.85,
+  "inflation_cost_weight": 1,
+  "docking_minimum_clearance_m": 0.33,
+  "max_speed_m_s": 0.25,
+  "max_yaw_rate_rad_s": 0.4,
+  "acceleration_m_s2": 0.25,
+  "yaw_acceleration_rad_s2": 0.6,
+  "lookahead_m": 0.3,
+  "stations": {
+    "table1": {
+      "work_pose": [
+        5.55,
+        1.24,
+        1.5707963267948966
+      ],
+      "gate_pose": [
+        5.55,
+        0.6,
+        1.5707963267948966
+      ]
+    },
+    "table2": {
+      "work_pose": [
+        2.15,
+        1.6,
+        3.141592653589793
+      ],
+      "gate_pose": [
+        2.75,
+        1.6,
+        3.141592653589793
+      ]
+    }
+  },
+  "scope": "Base-only ready-pose navigation. Tight docking is straight with fixed heading; turn only in transit clearance.",
+  "tracking_reference": "drive_axle_midpoint",
+  "drive_axle_offset_base_m": [
+    0.228,
+    0.0
+  ],
+  "base_footprint_bounds_m": [
+    [
+      -0.335,
+      -0.29
+    ],
+    [
+      0.328,
+      0.29
+    ]
+  ],
+  "reference_reason": "Axle x=0.228m from SDK; USD base/wheel rectangle gives 0.634m circumscribed radius. Use 0.65m hard radius, 0.85m outer cost band, with independent oriented footprint checking."
+}

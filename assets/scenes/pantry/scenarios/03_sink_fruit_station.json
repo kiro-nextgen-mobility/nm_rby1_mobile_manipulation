@@ -1,0 +1,100 @@
+{
+  "enabled": true,
+  "root": "/World/PantrySinkStation",
+  "camera": {
+    "path": "/World/PantrySinkStation/ShelfD455/Camera",
+    "position_world_m": [
+      6.78,
+      -3.43,
+      1.74
+    ],
+    "shelf_clamp_world_m": [
+      6.835,
+      -3.63,
+      1.86
+    ],
+    "resolution_wh": [
+      960,
+      720
+    ],
+    "requested_rate_hz": 15,
+    "transport_path": "/dev/shm/rby1_sink_rgbd_v1",
+    "orientation": "USD identity: optical -Z down, image right +X, image up +Y",
+    "mount": "C-clamp on existing upper shelf front edge; short articulated arm"
+  },
+  "basket": {
+    "center_xy_m": [
+      6.96,
+      -3.50
+    ],
+    "size_m": [
+      0.3,
+      0.24,
+      0.13
+    ],
+    "bottom_m": 0.7585,
+    "wall_thickness_m": 0.008,
+    "material": "ivory perforated wash basket",
+    "fixed": true
+  },
+  "fruits": [
+    {
+      "id": "apple",
+      "label_ko": "사과",
+      "asset": "Apple/Apple.usd",
+      "texture": "Apple/Textures/apple_albedo.png",
+      "size_m": [
+        0.075,
+        0.074,
+        0.08
+      ],
+      "xy_m": [
+        6.3,
+        -3.27
+      ],
+      "mass_kg": 0.12
+    },
+    {
+      "id": "orange",
+      "label_ko": "오렌지",
+      "asset": "Orange_01/Orange_01.usd",
+      "texture": "Orange_01/Textures/orange_fruit_basecolor.png",
+      "size_m": [
+        0.074,
+        0.074,
+        0.077
+      ],
+      "xy_m": [
+        6.44,
+        -3.27
+      ],
+      "mass_kg": 0.1
+    },
+    {
+      "id": "lime",
+      "label_ko": "라임",
+      "asset": "Lime01/Lime01.usd",
+      "texture": "Lime01/Textures/Lime01_A.png",
+      "size_m": [
+        0.08,
+        0.074,
+        0.074
+      ],
+      "xy_m": [
+        6.58,
+        -3.29
+      ],
+      "mass_kg": 0.08
+    }
+  ],
+  "support_height_m": 0.92,
+  "initial_contact_gap_m": 0.0003,
+  "remove_prims": [
+    "/World/Pantry/Furnishings/KitchenCabinet",
+    "/World/Pantry/Furnishings/CounterCup0",
+    "/World/Pantry/Furnishings/CounterCup1",
+    "/World/Pantry/Furnishings/CounterCup2",
+    "/World/Pantry/Furnishings/lightwheel_Sink054/Asset/Sink054_Shelf001"
+  ],
+  "scope": "Selected 75-80mm fruit envelopes for the gripper; smaller 62mm-minor-axis lime failures retained separately. Camera targets and physical validation are computed fresh."
+}

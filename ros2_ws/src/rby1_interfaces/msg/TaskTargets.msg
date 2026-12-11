@@ -1,0 +1,6 @@
+string frozen_target_id
+string task_id
+rby1_interfaces/ObjectObservation pick
+rby1_interfaces/ObjectObservation place
+builtin_interfaces/Time frozen_at
+string configuration_id

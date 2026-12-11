@@ -1,0 +1,167 @@
+diff --git a/src/rby1_robot.py b/src/rby1_robot.py
+index 94a31c7..60e41c9 100644
+--- a/src/rby1_robot.py
++++ b/src/rby1_robot.py
+@@ -34,8 +34,8 @@ MECANUM_ROLLER_TARGET_VELOCITY = 0.0
+ MODEL_A_EXTRA_GEOMETRY_PRIM_PATH_EXPR = "/World/RBY1/base/collisions/mesh_.*/cylinder"
+ MODEL_A_EXTRA_GEOMETRY_MATERIAL_CONFIG = {
+     "prim_path": "/World/Physics_Materials/model_a_extra_geometry_material",
+-    "dynamic_friction": 0.3,
+-    "static_friction": 0.3,
++    "dynamic_friction": 0.0,
++    "static_friction": 0.0,
+     "restitution": 0.0,
+ }
+ 
+@@ -83,6 +83,11 @@ class RBY1Robot(SingleArticulation):
+     def initialize(self, physics_sim_view: omni.physics.tensors.SimulationView = None) -> None:
+         SingleArticulation.initialize(self, physics_sim_view=physics_sim_view)
+ 
++        self._base = SingleRigidPrim(
++            prim_path=self.base_prim_path, name=self.name + "_base_frame_probe"
++        )
++        self._base.initialize(physics_sim_view=physics_sim_view)
++
+         # USD is fully spawned at initialize() time, so the rigid prims are safe to create.
+         self._torso_5 = SingleRigidPrim(
+             prim_path=self.prim_path + "/link_torso_5",
+diff --git a/src/rby1_task.py b/src/rby1_task.py
+index b6df3cd..b5b3898 100644
+--- a/src/rby1_task.py
++++ b/src/rby1_task.py
+@@ -14,7 +14,7 @@ from isaacsim.core.api.scenes.scene import Scene
+ from isaacsim.core.api.tasks import BaseTask
+ from isaacsim.core.utils.rotations import quat_to_rot_matrix
+ from isaacsim.core.utils.stage import add_reference_to_stage
+-from pxr import Gf, Sdf, UsdPhysics
++from pxr import Gf, Sdf, UsdPhysics, UsdGeom
+ 
+ from config import (
+     COMMAND_DELAY_TICKS,
+@@ -368,6 +368,20 @@ class RBY1Task(BaseTask):
+         self.robot.set_solver_position_iteration_count(4)
+         self.robot.set_solver_velocity_iteration_count(1)
+ 
++        # Visual-only fixed World target; no collision or rigid-body API.
++        goal_file = os.path.join(os.path.dirname(self.usd_path), "right_ee_goal.json")
++        if os.path.isfile(goal_file):
++            with open(goal_file) as stream:
++                goal = json.load(stream)
++            UsdGeom.Xform.Define(scene.stage, "/World/Targets")
++            sphere = UsdGeom.Sphere.Define(scene.stage, goal["prim_path"])
++            sphere.CreateRadiusAttr(float(goal["radius_m"]))
++            sphere.CreateDisplayColorAttr([Gf.Vec3f(*goal["color_rgb"])])
++            UsdGeom.XformCommonAPI(sphere).SetTranslate(Gf.Vec3d(*goal["position_m"]))
++            self._research_goal = goal
++            self._research_goal_sphere = sphere
++            print(f"[ResearchGoal] Loaded fixed visual sphere: {goal}")
++
+     def _add_gripper_to_robot(self, stage) -> None:
+         """Compose the selected gripper into the robot articulation and mount it."""
+         if self.gripper_asset_config is None:
+@@ -482,6 +496,9 @@ class RBY1Task(BaseTask):
+ 
+         self._apply_external_force_ui()
+ 
++        if self.step_counter % 25 == 0:
++            self._apply_visual_goal_request()
++            self._write_frame_snapshot(simulation_time)
+         if self.step_counter % 500 == 0:
+             now_wall = time.monotonic()
+             wall_dt = now_wall - self._last_log_wall_time
+@@ -491,6 +508,56 @@ class RBY1Task(BaseTask):
+             self._last_log_wall_time = now_wall
+             self._last_log_sim_time = simulation_time
+ 
++    def _apply_visual_goal_request(self) -> None:
++        """Optional one-shot visual target placement, applied on the simulation thread."""
++        request = "/tmp/rby1_visual_goal_request.json"
++        if not hasattr(self, "_research_goal_sphere") or not os.path.isfile(request):
++            return
++        with open(request) as stream:
++            position = np.asarray(json.load(stream)["position_m"], dtype=float)
++        if position.shape != (3,) or not np.all(np.isfinite(position)):
++            raise ValueError("Visual target position must contain three finite numbers")
++        prim = self._research_goal_sphere.GetPrim()
++        parent_world = UsdGeom.Xformable(prim.GetParent()).ComputeLocalToWorldTransform(0)
++        local_position = parent_world.GetInverse().Transform(Gf.Vec3d(*position))
++        # GUI edits can create a non-common transform stack; replace it explicitly.
++        UsdGeom.Xformable(prim).MakeMatrixXform().Set(Gf.Matrix4d(1).SetTranslate(local_position))
++        os.remove(request)
++
++    def _write_frame_snapshot(self, simulation_time: float) -> None:
++        """Read live PhysX poses and joints together for host-side FK verification."""
++        frames = {}
++        for name, rigid in (("base", self.robot.base),
++                            ("link_torso_5", self.robot.torso_5),
++                            ("link_right_arm_6", self.robot.link_right_arm_6)):
++            position, quaternion = rigid.get_world_pose()
++            transform = np.eye(4)
++            transform[:3, :3] = quat_to_rot_matrix(quaternion)
++            transform[:3, 3] = position
++            frames[name] = transform.tolist()
++        snapshot = {
++            "wall_time_unix": time.time(), "simulation_time_s": simulation_time,
++            "source": "PhysX SingleRigidPrim.get_world_pose",
++            "world_transforms": frames,
++            "joint_names": list(self.model_config.cpp_joint_names),
++            "joint_positions_rad": np.asarray(self.robot.get_joint_positions(
++                joint_indices=self._joint_indices_np), dtype=float).tolist(),
++        }
++        if hasattr(self, "_research_goal"):
++            prim = self._research_goal_sphere.GetPrim()
++            world_matrix = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(0)
++            snapshot["visual_goal"] = {
++                "prim_path": str(prim.GetPath()),
++                "world_position_m": list(world_matrix.ExtractTranslation()),
++                "radius_m": UsdGeom.Sphere(prim).GetRadiusAttr().Get(),
++                "collision_enabled": prim.HasAPI(UsdPhysics.CollisionAPI),
++                "rigid_body_enabled": prim.HasAPI(UsdPhysics.RigidBodyAPI),
++            }
++        temporary = "/tmp/rby1_frame_snapshot.json.tmp"
++        with open(temporary, "w") as stream:
++            json.dump(snapshot, stream)
++        os.replace(temporary, "/tmp/rby1_frame_snapshot.json")
++
+     def consume_timing(self, steps: int = 500) -> dict[str, float]:
+         """Mean time per step [ms] of the task's parts since the last call (for Simulation's timing log)."""
+         out = {k: 1e3 * v / steps for k, v in self._timing.items()}
+diff --git a/assets/right_ee_goal.json b/assets/right_ee_goal.json
+new file mode 100644
+index 0000000..2a09af2
+--- /dev/null
++++ b/assets/right_ee_goal.json
+@@ -0,0 +1,33 @@
++{
++  "prim_path": "/World/Targets/right_ee_goal",
++  "reference_frame": "World",
++  "position_m": [
++    0.4524918884,
++    -0.2571508877,
++    1.1553502019
++  ],
++  "orientation_matrix": [
++    [
++      0.9943489492625687,
++      0.02764947698435762,
++      -0.10249718787809349
++    ],
++    [
++      -0.006290266667752262,
++      0.9791363599424636,
++      0.20310692057109006
++    ],
++    [
++      0.10597452356898936,
++      -0.20131441841337147,
++      0.9737771332770203
++    ]
++  ],
++  "radius_m": 0.05,
++  "color_rgb": [
++    1.0,
++    0.15,
++    0.05
++  ],
++  "placement_note": "User edited live World target; previous forward-offset metadata no longer applies"
++}

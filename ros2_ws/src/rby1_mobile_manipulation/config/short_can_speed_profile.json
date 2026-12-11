@@ -1,0 +1,11 @@
+{
+  "base": 2.0,
+  "reach": 2.0,
+  "transport": 2.0,
+  "return": 1.4,
+  "grip_confirm_s": 0.45,
+  "label": "short_can_fast_selected_20261103",
+  "study": "verification/speed_ablation_20261027/summary.json",
+  "execution_rate": 1.35,
+  "verification_record": "verification/short_speed_20261103/run07/audit.json"
+}

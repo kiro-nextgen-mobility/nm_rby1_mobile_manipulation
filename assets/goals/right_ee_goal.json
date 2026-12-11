@@ -1,0 +1,33 @@
+{
+  "prim_path": "/World/Targets/right_ee_goal",
+  "reference_frame": "World",
+  "position_m": [
+    0.4524918884,
+    -0.2571508877,
+    1.1553502019
+  ],
+  "orientation_matrix": [
+    [
+      0.9943489492625687,
+      0.02764947698435762,
+      -0.10249718787809349
+    ],
+    [
+      -0.006290266667752262,
+      0.9791363599424636,
+      0.20310692057109006
+    ],
+    [
+      0.10597452356898936,
+      -0.20131441841337147,
+      0.9737771332770203
+    ]
+  ],
+  "radius_m": 0.05,
+  "color_rgb": [
+    1.0,
+    0.15,
+    0.05
+  ],
+  "placement_note": "User edited live World target; previous forward-offset metadata no longer applies"
+}

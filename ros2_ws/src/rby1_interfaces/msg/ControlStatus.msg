@@ -1,0 +1,11 @@
+std_msgs/Header header
+string execution_id
+string owner_id
+string lease_token
+string mode
+float32 navigation_weight
+float32 manipulation_weight
+float64 source_age_upper_bound_s
+float64 last_send_gap_s
+bool stopped
+string guard_code

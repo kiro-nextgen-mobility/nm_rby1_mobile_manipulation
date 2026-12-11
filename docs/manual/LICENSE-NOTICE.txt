@@ -1,0 +1,20 @@
+RBY1 user manual - asset and image notice
+
+The accompanying PDF explains this project's existing research system and
+includes simulation screenshots. Project-authored documentation is covered by
+the repository's AGPL-3.0-only grant, with third-party image/asset rights retained.
+
+Scene elements include NVIDIA Isaac assets and environments, Rainbow Robotics
+RBY1, Tesollo DG3F-B, and Lightwheel AI / Lightwheel fixtures (Refrigerator031,
+Sink054, Microwave031 and ElectricKettle001). Scene placement, scale, collision
+and interaction settings may be adapted for this project.
+
+Lightwheel assets: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+Source: https://github.com/LightwheelAI/Lightwheel-simready-asset
+Tesollo source models: BSD-3-Clause; the original notice is retained in
+assets/grippers/dg3f_b/source/LICENSE in this repository.
+NVIDIA and manufacturer components retain their applicable upstream terms.
+
+Detailed credits and scope: ../MEDIA_ATTRIBUTION.md
+License terms: ../../THIRD_PARTY_NOTICES.md
+Keep this notice with the PDF when sharing it separately.

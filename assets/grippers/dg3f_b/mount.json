@@ -1,0 +1,51 @@
+{
+  "model": "DG-3F-B",
+  "mode": "visual_only_fixed_fingers",
+  "mount_status": "isaac_visual_flange_aligned_not_hardware_calibrated",
+  "mount_source": "Translation aligned to pinned Isaac Model A visual flange; side rotations retained from the referenced ROS mount.",
+  "left": {
+    "parent": "link_left_arm_6",
+    "rpy_rad": [
+      0.0,
+      3.14159,
+      -5.7124
+    ]
+  },
+  "right": {
+    "parent": "link_right_arm_6",
+    "rpy_rad": [
+      0.0,
+      3.14159,
+      5.7124
+    ]
+  },
+  "collision_enabled": false,
+  "added_mass_kg": 0.0,
+  "tcp_calibrated": false,
+  "reference_ros_mount": {
+    "wrist_to_ft_xyz_m": [
+      0.0,
+      0.0,
+      -0.1087
+    ],
+    "ft_to_gripper_xyz_m": [
+      0.0,
+      0.0,
+      -0.14
+    ],
+    "source": "dongridong/rby1-ros2, local revision bb067d0; rby1_description/urdf/rby1.urdf and rby1.urdf.xacro"
+  },
+  "wrist_to_gripper_xyz_m": [
+    0,
+    0,
+    -0.2324810886791482
+  ],
+  "alignment": {
+    "method": "axial_visual_surface_alignment",
+    "robot_asset": "model_v_1_2_a.usd at simulator revision e2415548e5d6db712ecbff2074741b70261d0cbf",
+    "robot_wrist_visual_end_z_m": -0.12610000371932983,
+    "previous_wrist_to_gripper_z_m": -0.2487,
+    "axial_correction_m": 0.016218911320851792,
+    "scope": "Visual connection surface alignment only; no measured hardware mount, physical fixed joint or TCP calibration."
+  }
+}

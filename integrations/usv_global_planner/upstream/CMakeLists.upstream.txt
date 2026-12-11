@@ -1,0 +1,347 @@
+cmake_minimum_required(VERSION 3.8)
+project(nex1_global_path_planner VERSION 0.1.0 LANGUAGES CXX)
+
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# ros2_ws 통합본: colcon 이 ament 패키지로 인식하려면 ament_package() 가
+# 호출되어야 하므로 기본값을 ON 으로 둔다 (납품 원본 기본값은 OFF).
+option(
+  NEX1_BUILD_ROS2_NODE
+  "Build the research-only ROS2/OpenCV operator adapter"
+  ON
+)
+
+option(
+  NEX1_BUILD_CORE_EXAMPLE
+  "Build the minimal ROS-independent Core API example"
+  OFF
+)
+
+option(
+  NEX1_BUILD_RESEARCH_TOOLS
+  "Build experiment and visualization report generators"
+  OFF
+)
+
+option(
+  NEX1_INSTALL_SAMPLE_MAP
+  "Install the supplied Jinhae sample map for research runs"
+  OFF
+)
+
+option(
+  NEX1_ENABLE_AMENT_LINT
+  "Enable optional package-wide ROS2 lint checks"
+  OFF
+)
+
+find_package(OpenCV REQUIRED COMPONENTS
+  core
+  imgcodecs
+  imgproc
+)
+
+find_package(nlohmann_json REQUIRED)
+
+add_library(nex1_global_path_planner_core
+  src/global_path_planner.cpp
+  src/map_loader.cpp
+  src/usv_logic.cpp
+)
+
+add_library(
+  nex1_global_path_planner::core
+  ALIAS nex1_global_path_planner_core
+)
+
+set_target_properties(nex1_global_path_planner_core PROPERTIES
+  EXPORT_NAME core
+)
+
+target_include_directories(nex1_global_path_planner_core
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+    ${OpenCV_INCLUDE_DIRS}
+)
+
+target_link_libraries(nex1_global_path_planner_core
+  PUBLIC
+    ${OpenCV_LIBS}
+  PRIVATE
+    nlohmann_json::nlohmann_json
+)
+
+# The delivery Core uses only the global-grid portion of the historical
+# usv_logic translation unit. Local docking/control code remains available in
+# the research source tree but is not compiled into the delivery library.
+target_compile_definitions(nex1_global_path_planner_core
+  PRIVATE NEX1_GLOBAL_CORE_ONLY=1
+)
+
+if(BUILD_TESTING)
+  enable_testing()
+
+  add_executable(nex1_smoothing_safety_test
+    tests/smoothing_safety_test.cpp
+  )
+
+  target_link_libraries(nex1_smoothing_safety_test
+    PRIVATE nex1_global_path_planner::core
+  )
+
+  target_compile_definitions(nex1_smoothing_safety_test
+    PRIVATE NEX1_GLOBAL_CORE_ONLY=1
+  )
+
+  add_test(
+    NAME nex1_smoothing_safety
+    COMMAND nex1_smoothing_safety_test
+  )
+
+  add_executable(nex1_core_contract_test
+    tests/core_contract_test.cpp
+  )
+
+  target_link_libraries(nex1_core_contract_test
+    PRIVATE nex1_global_path_planner::core
+  )
+
+  add_test(
+    NAME nex1_core_contract
+    COMMAND nex1_core_contract_test
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/map.pgm
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/map.json
+  )
+endif()
+
+if(NEX1_BUILD_CORE_EXAMPLE)
+  add_executable(nex1_core_api_example
+    examples/core_api_example.cpp
+  )
+
+  target_link_libraries(nex1_core_api_example
+    PRIVATE nex1_global_path_planner::core
+  )
+
+endif()
+
+if(NEX1_BUILD_RESEARCH_TOOLS)
+
+  add_executable(nex1_path_quality_report
+    examples/path_quality_report.cpp
+  )
+
+  target_link_libraries(nex1_path_quality_report
+    PRIVATE nex1_global_path_planner::core
+  )
+
+  add_executable(nex1_resolution_inflation_report
+    examples/resolution_inflation_report.cpp
+  )
+
+  target_link_libraries(nex1_resolution_inflation_report
+    PRIVATE nex1_global_path_planner::core
+  )
+
+  add_executable(nex1_narrow_passage_inflation_report
+    examples/narrow_passage_inflation_report.cpp
+  )
+
+  target_link_libraries(nex1_narrow_passage_inflation_report
+    PRIVATE nex1_global_path_planner::core
+  )
+
+  add_executable(nex1_long_range_hz_benchmark
+    examples/long_range_hz_benchmark.cpp
+  )
+
+  target_link_libraries(nex1_long_range_hz_benchmark
+    PRIVATE nex1_global_path_planner::core
+  )
+
+  add_executable(nex1_clearance_cost_report
+    examples/clearance_cost_report.cpp
+  )
+
+  target_link_libraries(nex1_clearance_cost_report
+    PRIVATE nex1_global_path_planner::core
+  )
+endif()
+
+install(
+  FILES
+    README.md
+    README_path_planning.md
+  DESTINATION share/${PROJECT_NAME}
+)
+
+install(
+  FILES
+    docs/CORE_API_CONTRACT.md
+    docs/DELIVERY_CHECKLIST.md
+    docs/DELIVERY_PACKAGE_CONTENTS_KO.md
+  DESTINATION share/${PROJECT_NAME}/docs
+)
+
+install(
+  FILES
+    examples/core_api_example.cpp
+    examples/README_KO.md
+  DESTINATION share/${PROJECT_NAME}/examples
+)
+
+install(
+  DIRECTORY examples/installed_consumer/
+  DESTINATION share/${PROJECT_NAME}/examples/installed_consumer
+)
+
+if(NEX1_INSTALL_SAMPLE_MAP)
+  install(
+    FILES
+      src/map.pgm
+      src/map.json
+    DESTINATION share/${PROJECT_NAME}/maps
+  )
+endif()
+
+if(NEX1_BUILD_ROS2_NODE)
+  find_package(OpenCV REQUIRED COMPONENTS
+    core
+    imgcodecs
+    imgproc
+    highgui
+  )
+  find_package(ament_cmake REQUIRED)
+  find_package(rclcpp REQUIRED)
+  find_package(ament_index_cpp REQUIRED)
+
+  add_executable(global_path_planner_node
+    src/global_path_planner_node.cpp
+    src/global_path_planner_ros_node.cpp
+  )
+
+  target_include_directories(global_path_planner_node
+    PRIVATE
+      ${CMAKE_CURRENT_SOURCE_DIR}/include
+      ${OpenCV_INCLUDE_DIRS}
+  )
+
+  ament_target_dependencies(global_path_planner_node
+    rclcpp
+    ament_index_cpp
+  )
+
+  target_link_libraries(global_path_planner_node
+    nex1_global_path_planner_core
+    ${OpenCV_LIBS}
+  )
+
+  install(
+    TARGETS
+      nex1_global_path_planner_core
+      global_path_planner_node
+    EXPORT export_${PROJECT_NAME}
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
+    RUNTIME DESTINATION lib/${PROJECT_NAME}
+    INCLUDES DESTINATION include
+  )
+
+  install(
+    FILES
+      include/global_path_planner.hpp
+      include/map_loader.hpp
+    DESTINATION include
+  )
+
+  # 동봉 지도(src/map.pgm)는 진해 북동 구역이라 실제 운용 해역을 덮지 못한다.
+  # 기본 지도는 kiro_viewer 의 jinhae_sw_ogm_2m 이므로 설치하지 않는다.
+  if(NEX1_INSTALL_SAMPLE_MAP)
+    install(
+      FILES
+        src/map.pgm
+        src/map.json
+      DESTINATION share/${PROJECT_NAME}/maps
+    )
+  endif()
+
+  install(
+    DIRECTORY launch
+    DESTINATION share/${PROJECT_NAME}
+  )
+
+  if(BUILD_TESTING AND NEX1_ENABLE_AMENT_LINT)
+    find_package(ament_lint_auto REQUIRED)
+    set(ament_cmake_copyright_FOUND TRUE)
+    set(ament_cmake_cpplint_FOUND TRUE)
+
+    # These are generated/local artifacts and an inactive historical backup;
+    # none belongs to the library target or delivery source set.
+    set(AMENT_LINT_AUTO_FILE_EXCLUDE
+      "${CMAKE_CURRENT_SOURCE_DIR}/build"
+      "${CMAKE_CURRENT_SOURCE_DIR}/install"
+      "${CMAKE_CURRENT_SOURCE_DIR}/log"
+      "${CMAKE_CURRENT_SOURCE_DIR}/report"
+      "${CMAKE_CURRENT_SOURCE_DIR}/src/usv_logic(2).cpp"
+    )
+
+    ament_lint_auto_find_test_dependencies()
+  endif()
+
+  ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
+  ament_export_dependencies(OpenCV nlohmann_json)
+
+  ament_package()
+else()
+  include(GNUInstallDirs)
+  include(CMakePackageConfigHelpers)
+
+  install(
+    TARGETS nex1_global_path_planner_core
+    EXPORT nex1_global_path_plannerTargets
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+  )
+
+  install(
+    FILES
+      include/global_path_planner.hpp
+      include/map_loader.hpp
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+  )
+
+  install(
+    EXPORT nex1_global_path_plannerTargets
+    FILE nex1_global_path_plannerTargets.cmake
+    NAMESPACE nex1_global_path_planner::
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}
+  )
+
+  configure_package_config_file(
+    cmake/nex1_global_path_plannerConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/nex1_global_path_plannerConfig.cmake
+    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}
+  )
+
+  write_basic_package_version_file(
+    ${CMAKE_CURRENT_BINARY_DIR}/nex1_global_path_plannerConfigVersion.cmake
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY SameMajorVersion
+  )
+
+  install(
+    FILES
+      ${CMAKE_CURRENT_BINARY_DIR}/nex1_global_path_plannerConfig.cmake
+      ${CMAKE_CURRENT_BINARY_DIR}/nex1_global_path_plannerConfigVersion.cmake
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}
+  )
+endif()

@@ -1,0 +1,14 @@
+string request_id
+string execution_id
+geometry_msgs/PoseStamped station_pose
+float64 handoff_distance_m
+---
+bool success
+bool handoff_ready
+geometry_msgs/PoseStamped handoff_pose
+geometry_msgs/TwistStamped last_reference
+string error_code
+string message
+---
+float64 remaining_distance_m
+string phase

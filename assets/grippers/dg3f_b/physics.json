@@ -1,0 +1,45 @@
+{
+  "enabled": false,
+  "mode": "physical_articulated",
+  "drive_stiffness_nm_rad": 60.0,
+  "drive_damping_nm_s_rad": 0.5,
+  "drive_max_effort_nm": 0.92,
+  "speed_deg_s": 20.0,
+  "open_flexion_deg": [
+    80.0,
+    15.0
+  ],
+  "closed_flexion_deg": [
+    140.0,
+    -45.0
+  ],
+  "static_friction": 1.0,
+  "dynamic_friction": 0.8,
+  "contact_offset_m": 0.001,
+  "rest_offset_m": 0.0,
+  "limit_overrides_deg": {
+    "j_dg_1_2": [
+      -100.0,
+      100.0
+    ]
+  },
+  "limit_override_reason": "Source URDF declares joint 1_2 lower=upper=-100 deg while the project neutral pose is 0 and the symmetric joints allow +/-100. Simulation-only correction; not hardware calibration.",
+  "scope": "URDF masses/inertias, convex-hull link collision proxies, limited torque drives. Simulation tuning; no real gripper driver.",
+  "finger_drive_overrides": {
+    "2": {
+      "effort_scale": 0.5,
+      "stiffness_scale": 0.5
+    },
+    "3": {
+      "effort_scale": 0.5,
+      "stiffness_scale": 0.5
+    }
+  },
+  "actuation_mode": "implicit_position",
+  "closure_policy": "maintain_open_fingertip_tilt",
+  "manufacturer_peak_torque_nm": 0.92,
+  "manufacturer_fingertip_force_max_n": 19.0,
+  "manufacturer_control_cycle_hz": 200,
+  "reference": "DG-3F-B Product Manual v2.0.0 p13; SDK manual v1.3.0 parallel/fix-tilt options. Simulator approximation, not vendor controller.",
+  "finger_drive_override_reason": "Simulator opposing force balance: one finger counters the pair; all joint caps remain at or below manufacturer 0.92 Nm peak. Not a measured force calibration."
+}

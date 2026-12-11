@@ -1,0 +1,60 @@
+{
+  "id": "scenario1_can_to_box",
+  "enabled": true,
+  "table_label": "table1_user_front",
+  "table_prim": "/World/Pantry/Furnishings/table2",
+  "table_top_z_m": 0.75,
+  "can": {
+    "center_m": [
+      5.05,
+      1.39,
+      0.804
+    ],
+    "size_m": [
+      0.066,
+      0.066,
+      0.1
+    ],
+    "mass_kg": 0.1
+  },
+  "box": {
+    "center_xy_m": [
+      4.55,
+      1.46
+    ],
+    "size_m": [
+      0.3,
+      0.34,
+      0.16
+    ],
+    "bottom_m": 0.752
+  },
+  "robot_start": {
+    "position_m": [
+      4.84675407409668,
+      -2.393122410774231,
+      0.0
+    ],
+    "orientation_wxyz": [
+      0.6980278301007707,
+      0.0,
+      0.0,
+      0.7160706308771569
+    ],
+    "head_deg": [
+      0,
+      0
+    ]
+  },
+  "color_discrimination_test": {
+    "enabled": true,
+    "red_body_path": "/World/PantryScenario1/CanBody",
+    "blue_body_path": "/World/PantryScenario1/BlueCanBody",
+    "blue_center_m": [
+      5.27,
+      1.39,
+      0.804
+    ],
+    "note": "Identical can geometry, body sleeves differ in color only."
+  }
+}

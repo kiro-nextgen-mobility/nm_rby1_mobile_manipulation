@@ -1,0 +1,252 @@
+{
+  "version": "0.3.0",
+  "date": "2026-11-11",
+  "status": "Installed language/perception/memory, single-owner Plan and Task Actions; physical verification recorded separately",
+  "modules": [
+    {
+      "package": "rby1_interfaces",
+      "host": "both",
+      "status": "built_contract",
+      "responsibility": "typed messages/services/actions",
+      "reuse": []
+    },
+    {
+      "package": "rby1_sim_bridge",
+      "host": "3090ti",
+      "status": "packaged_existing",
+      "responsibility": "Isaac camera/state/gripper/render IO",
+      "reuse": [
+        "tools/rgbd_ros_bridge.py",
+        "tools/sim_gateway.py"
+      ]
+    },
+    {
+      "package": "rby1_language",
+      "host": "thor",
+      "status": "implemented_readonly",
+      "responsibility": "existing bounded Gemma parser",
+      "reuse": [
+        "tools/parse_natural_language.py",
+        "tools/demo_command_session.py"
+      ]
+    },
+    {
+      "package": "rby1_perception",
+      "host": "thor",
+      "status": "implemented_readonly",
+      "responsibility": "existing YOLOE, RGB-D geometry and target freeze",
+      "reuse": [
+        "tools/two_camera_detection.py",
+        "tools/rgbd_geometry.py",
+        "tools/cart_perception.py",
+        "tools/weekend_perception.py"
+      ]
+    },
+    {
+      "package": "rby1_semantic_memory",
+      "host": "thor",
+      "status": "implemented_readonly",
+      "responsibility": "existing SemanticMapDB persistence/query",
+      "reuse": [
+        "tools/demo_command_session.py",
+        "integrations/legacy_ros2"
+      ]
+    },
+    {
+      "package": "rby1_navigation",
+      "host": "thor",
+      "status": "implemented_nav2_reference",
+      "responsibility": "Nav2 planning/follow references, no SDK writes",
+      "reuse": [
+        "tools/nav2_transfer_client.py",
+        "tools/global_handoff.py",
+        "tools/usv_global_path.py"
+      ]
+    },
+    {
+      "package": "rby1_mobile_manipulation",
+      "host": "thor",
+      "status": "implemented_gated_plan_skill",
+      "responsibility": "single SDK owner, continuous whole-body skills",
+      "reuse": [
+        "tools/run_frozen_blend.py",
+        "tools/physical_pick_place.py",
+        "tools/yellow_can_trial.py",
+        "tools/compact_ready_return.py"
+      ]
+    },
+    {
+      "package": "rby1_task_orchestrator",
+      "host": "thor",
+      "status": "implemented_gated_task_action",
+      "responsibility": "task queue/state, skills, cancel/recovery",
+      "reuse": [
+        "tools/demo_command_session.py",
+        "tools/run_remote_can_sequence.py",
+        "tools/cart_sink_session.py"
+      ]
+    },
+    {
+      "package": "rby1_bringup",
+      "host": "both",
+      "status": "implemented_sim_io_plus_thor_pipeline",
+      "responsibility": "host profiles and coordinated launch",
+      "reuse": []
+    }
+  ],
+  "rules": {
+    "sdk_owner": "rby1_mobile_manipulation only; short coordinator and plan coordinator are mutually exclusive",
+    "high_rate_control": "in-process measured-state controller and SDK sender; not per-joint ROS request/reply",
+    "motion_default": "disabled until interface preflight and explicit action goal",
+    "world_map": "world is Isaac world; map transform must be explicitly validated; no implicit identity",
+    "ros_clock_phase1": "use_sim_time=false; source sim timestamps retained separately; monotonic watchdogs",
+    "compatibility": "existing /rby1/cameras/* and /rby1/sim/* JSON wire interfaces remain unchanged",
+    "cancel": "controlled stop and hold; do not open a loaded gripper; report cancelled only after ownership-safe stop",
+    "qos_actions": "ROS default reliable; application-level request digest and outcome journals persist independently"
+  },
+  "endpoints": [
+    {
+      "name": "/rby1/perception/observations",
+      "kind": "topic",
+      "type": "rby1_interfaces/msg/ObservationBatch",
+      "owner": "rby1_perception",
+      "qos": "reliable volatile keep_last10",
+      "state": "implemented_readonly"
+    },
+    {
+      "name": "/rby1/tasks/status",
+      "kind": "topic",
+      "type": "rby1_interfaces/msg/TaskStatus",
+      "owner": "rby1_task_orchestrator",
+      "qos": "reliable transient_local keep_last1",
+      "state": "implemented_gated_task_action"
+    },
+    {
+      "name": "/rby1/control/status",
+      "kind": "topic",
+      "type": "rby1_interfaces/msg/ControlStatus",
+      "owner": "rby1_mobile_manipulation",
+      "qos": "reliable volatile keep_last1",
+      "state": "implemented_gated_plan_skill"
+    },
+    {
+      "name": "/rby1/language/parse",
+      "kind": "service",
+      "type": "rby1_interfaces/srv/ParseInstruction",
+      "owner": "rby1_language",
+      "state": "implemented_readonly"
+    },
+    {
+      "name": "/rby1/semantic/query",
+      "kind": "service",
+      "type": "rby1_interfaces/srv/QuerySemantic",
+      "owner": "rby1_semantic_memory",
+      "state": "implemented_readonly"
+    },
+    {
+      "name": "/rby1/perception/freeze_targets",
+      "kind": "service",
+      "type": "rby1_interfaces/srv/FreezeTargets",
+      "owner": "rby1_perception",
+      "state": "implemented_readonly"
+    },
+    {
+      "name": "/rby1/control/lease",
+      "kind": "service",
+      "type": "rby1_interfaces/srv/ControlLease",
+      "owner": "rby1_mobile_manipulation",
+      "state": "implemented_gated_plan_skill"
+    },
+    {
+      "name": "/rby1/tasks/execute",
+      "kind": "action",
+      "type": "rby1_interfaces/action/ExecuteTask",
+      "owner": "rby1_task_orchestrator",
+      "state": "implemented_gated_task_action"
+    },
+    {
+      "name": "/rby1/skills/execute",
+      "kind": "action",
+      "type": "rby1_interfaces/action/ExecuteSkill",
+      "owner": "rby1_mobile_manipulation",
+      "state": "implemented_gated_short_skill",
+      "skills": {
+        "SHORT_PICK_PLACE": 5
+      },
+      "compatibility": "ExecuteSkill goal adds lease_token; rebuild both action peers with v0.2.0"
+    },
+    {
+      "name": "/rby1/navigation/transit",
+      "kind": "action",
+      "type": "rby1_interfaces/action/NavigateTransit",
+      "owner": "rby1_navigation",
+      "state": "planned"
+    },
+    {
+      "name": "/rby1/navigation/cmd_vel",
+      "kind": "topic",
+      "type": "geometry_msgs/msg/TwistStamped",
+      "owner": "rby1_navigation",
+      "qos": "best_effort volatile keep_last1",
+      "state": "planned"
+    },
+    {
+      "name": "/rby1/perception/capture_scene",
+      "kind": "service",
+      "type": "rby1_interfaces/srv/CaptureScene",
+      "owner": "rby1_perception",
+      "state": "implemented_readonly"
+    },
+    {
+      "name": "/rby1/skills/execute_plan",
+      "kind": "action",
+      "type": "rby1_interfaces/action/ExecutePlan",
+      "owner": "rby1_mobile_manipulation",
+      "state": "implemented_gated_plan_skill"
+    }
+  ],
+  "thor_only_changes_to_import": [
+    "configurable remote SDK address",
+    "ROS observation and Semantic DB input adapters",
+    "bounded relative clock interval and monotonic freshness guards",
+    "wired-only SDK/DDS preflight",
+    "measured-speed footprint-aware SmoothBaseStop",
+    "adaptive shared-phase DESCEND and diagnostic4x comparison option",
+    "background trajectory precomputation and invalidation",
+    "actual SDK send/state/source timestamp traces",
+    "OPEN request/ACK/stopped timing correlation"
+  ],
+  "gates": [
+    "import Thor source with hashes before replacing runner",
+    "build same IDL in Humble/x86 and Jazzy/ARM",
+    "read-only interface/QoS/frame/time tests",
+    "single-SDK-owner/conflict/cancel/stale-state tests",
+    "short whole-task regression",
+    "long continuous two-table regression",
+    "cart-to-sink regression"
+  ],
+  "error_codes": [
+    "INVALID_GOAL",
+    "UNSUPPORTED_TASK",
+    "NOT_READY",
+    "CONTROL_BUSY",
+    "STALE_SENSOR",
+    "CLOCK_UNCERTAIN",
+    "MAP_COLLISION",
+    "TORSO_XY_GUARD",
+    "GRASP_NOT_CONFIRMED",
+    "PLACE_NOT_VERIFIED",
+    "CANCELLED",
+    "OUTCOME_UNKNOWN"
+  ],
+  "compatibility_v030": {
+    "original_idls": 13,
+    "original_idls_unchanged": true,
+    "additive_idls": [
+      "msg/TaskStep.msg",
+      "msg/TaskPlan.msg",
+      "action/ExecutePlan.action",
+      "srv/CaptureScene.srv"
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RBY1 시스템 구조</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #eaf0f6; color: #18324c; font-family: 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif; }
+  .toolbar { max-width: 1360px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .toolbar p { margin: 0; font-size: 14px; }
+  button { background: #163956; color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-size: 14px; cursor: pointer; }
+  canvas { display: block; width: 100%; max-width: 1360px; height: auto; margin: auto; background: #fff; border-radius: 16px; box-shadow: 0 12px 50px #16395612; }
+  @media print { body { padding: 0; background: #fff; } .toolbar { display: none; } canvas { box-shadow: none; max-width: 100%; } }
+</style>
+<div class="toolbar">
+  <p>RBY1 시스템 구조 · 수정 가능한 Canvas 원본</p>
+  <button id="download" type="button">PNG 저장</button>
+</div>
+<canvas id="architecture" width="3680" height="2640" role="img" aria-label="Thor에서 언어 해석, RGB-D 인식, 공간 메모리, 경로 참조와 단일 SDK 실행기를 연결하고 3090 Ti에서 제조사 Docker의 Isaac Sim, SDK 서버, RGB-D 브리지와 게이트웨이를 실행하는 시스템 구조."></canvas>
+<script>
+const cv = document.getElementById('architecture');
+const ctx = cv.getContext('2d');
+const C = { ink:'#163956', text:'#283f56', muted:'#657a90', border:'#d7e2ed', soft:'#f3f7fb', white:'#ffffff', blue:'#3377cb', blueSoft:'#edf5ff', teal:'#158d90', tealSoft:'#edf8f7', gold:'#c18c35', goldSoft:'#fbf6eb', edge:'#a9bbcd' };
+const FONT = "'Noto Sans CJK KR', 'Noto Sans KR', sans-serif";
+window.diagramWarnings = [];
+
+function rr(x,y,w,h,r=18) { ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
+function box(x,y,w,h,fill=C.white,stroke=C.border,r=18,shadow=false) {
+  ctx.save(); if(shadow) { ctx.shadowColor='#173e6310'; ctx.shadowBlur=18; ctx.shadowOffsetY=5; }
+  rr(x,y,w,h,r); ctx.fillStyle=fill; ctx.fill(); ctx.shadowColor='transparent';
+  if(stroke) { ctx.lineWidth=1.5; ctx.strokeStyle=stroke; ctx.stroke(); } ctx.restore();
+}
+function text(str,x,y,size=24,color=C.text,weight=400,max=Infinity,align='left') {
+  ctx.save(); ctx.font=`${weight} ${size}px ${FONT}`; ctx.fillStyle=color; ctx.textBaseline='alphabetic'; ctx.textAlign=align;
+  const width=ctx.measureText(str).width;
+  if(width>max) window.diagramWarnings.push({text:str,width,max});
+  ctx.fillText(str,x,y); ctx.restore();
+}
+function label(str,x,y,w,color=C.muted,fill=C.white) {
+  box(x,y,w,34,fill,null,9); text(str,x+w/2,y+24,19,color,500,w-14,'center');
+}
+function line(points,color=C.edge,width=2.5,{start=false,end=true,dash=[]}={}) {
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=width; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.setLineDash(dash);
+  ctx.beginPath(); points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.stroke(); ctx.setLineDash([]);
+  function arrow(a,b) { const t=Math.atan2(b[1]-a[1],b[0]-a[0]); ctx.beginPath(); ctx.moveTo(...b); ctx.lineTo(b[0]-11*Math.cos(t-.45),b[1]-11*Math.sin(t-.45)); ctx.moveTo(...b); ctx.lineTo(b[0]-11*Math.cos(t+.45),b[1]-11*Math.sin(t+.45)); ctx.stroke(); }
+  if(end) arrow(points.at(-2),points.at(-1)); if(start) arrow(points[1],points[0]); ctx.restore();
+}
+function icon(type,x,y,color) {
+  ctx.save(); ctx.translate(x,y); ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=2.4; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath();
+  if(type==='speech') { ctx.roundRect(1,1,30,22,6); ctx.moveTo(7,23); ctx.lineTo(7,30); ctx.lineTo(15,23); ctx.moveTo(8,8); ctx.lineTo(24,8); ctx.moveTo(8,15); ctx.lineTo(19,15); }
+  if(type==='task') { ctx.roundRect(6,2,22,29,4); ctx.moveTo(12,10);ctx.lineTo(23,10);ctx.moveTo(12,17);ctx.lineTo(23,17);ctx.moveTo(12,24);ctx.lineTo(20,24); }
+  if(type==='camera') { ctx.roundRect(0,6,32,23,4);ctx.moveTo(6,6);ctx.lineTo(9,1);ctx.lineTo(21,1);ctx.lineTo(24,6);ctx.moveTo(24,17);ctx.arc(16,17,8,0,Math.PI*2); }
+  if(type==='database') { ctx.ellipse(16,5,14,5,0,0,Math.PI*2);ctx.moveTo(2,5);ctx.lineTo(2,25);ctx.ellipse(16,25,14,5,0,Math.PI,0,true);ctx.lineTo(30,5);ctx.moveTo(2,15);ctx.ellipse(16,15,14,5,0,Math.PI,0,true); }
+  if(type==='route') { ctx.moveTo(3,27);ctx.lineTo(3,12);ctx.quadraticCurveTo(3,6,10,6);ctx.lineTo(24,6);ctx.moveTo(20,1);ctx.lineTo(26,6);ctx.lineTo(20,11);ctx.moveTo(8,27);ctx.arc(3,27,4,0,Math.PI*2);ctx.moveTo(32,26);ctx.arc(27,26,4,0,Math.PI*2); }
+  if(type==='lock') { ctx.roundRect(3,14,27,18,4);ctx.moveTo(8,14);ctx.lineTo(8,8);ctx.bezierCurveTo(8,-2,25,-2,25,8);ctx.lineTo(25,14);ctx.moveTo(16,21);ctx.lineTo(16,26); }
+  if(type==='chip') { ctx.roundRect(5,5,23,23,4); for(let i=9;i<27;i+=8){ctx.moveTo(i,0);ctx.lineTo(i,5);ctx.moveTo(i,28);ctx.lineTo(i,33);ctx.moveTo(0,i);ctx.lineTo(5,i);ctx.moveTo(28,i);ctx.lineTo(33,i);} }
+  ctx.stroke(); ctx.restore();
+}
+function module({x,y,w,h,title,node,detail,type,color=C.blue,fill=C.white,extra}) {
+  box(x,y,w,h,fill,C.border,18,true); box(x+22,y+22,52,52,color+'12',null,14); icon(type,x+32,y+31,color);
+  text(title,x+90,y+56,27,C.ink,700,w-110);
+  text(node,x+24,y+103,21,C.muted,400,w-48);
+  text(detail,x+24,y+140,22,C.text,500,w-48);
+  if(extra) text(extra,x+24,y+173,20,C.muted,400,w-48);
+}
+function robot(x,y,s=1) {
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  box(-23,-52,46,28,'#e6edf3','#a9bbca',10);box(-31,-15,62,70,'#f7fafc','#8ea7bd',15);
+  box(-13,7,26,30,C.ink,null,6);box(-20,60,40,26,'#d8e4ee',C.edge,7);
+  box(-49,91,98,31,C.ink,null,10);box(-46,113,21,18,'#354c62',null,6);box(25,113,21,18,'#354c62',null,6);
+  for(const sign of [-1,1]) { line([[sign*34,-5],[sign*55,24],[sign*49,61]],'#9badbc',14,{end:false});
+    ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(sign*36,0,10,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(sign*55,25,8,0,Math.PI*2);ctx.fill();
+    line([[sign*49,61],[sign*42,79]],'#6e879c',6,{end:false});line([[sign*49,61],[sign*57,78]],'#6e879c',6,{end:false});
+  } ctx.restore();
+}
+function draw() {
+  window.diagramWarnings=[];ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,1840,1320);ctx.fillStyle=C.white;ctx.fillRect(0,0,1840,1320);
+  text('RBY1',52,78,52,C.ink,700);text('SYSTEM ARCHITECTURE',240,77,30,C.muted,500);
+  text('자연어 지시에서 이동·파지·배치까지 이어지는 모듈형 작업 시스템',54,126,27,C.text,400);
+  label('자연어  →  인식·계획  →  전신 조작',1268,72,520,C.ink,C.soft);
+  ctx.fillStyle=C.teal;ctx.fillRect(54,156,82,5);
+
+  box(50,200,1080,1038,C.soft,C.border,24);box(1190,200,600,1038,'#f8fafc',C.border,24);
+  label('COMPUTE & CONTROL',848,226,250,C.teal,C.tealSoft);
+  text('Thor',86,259,38,C.ink,700);text('ARM64 · ROS 2 Jazzy',210,257,24,C.muted,500);
+  text('인식 · 판단 · 계획 · 실행',86,299,24,C.muted,400);
+  text('3090 Ti',1220,259,36,C.ink,700);text('x86-64 · ROS 2 Humble',1220,300,23,C.muted,400);
+
+  // Same-host calls use the gutters between the cards.
+  line([[486,422],[626,422]],C.edge,2.5,{start:true});label('파싱',516,379,82);
+  line([[860,508],[860,554]],C.edge,2.5);label('관측 요청',897,513,130);
+  line([[626,638],[486,638]],C.edge,2.5);label('관측 저장',503,593,108);
+  line([[286,744],[286,766],[860,766],[860,790]],C.edge,2.5);label('목표 조회',502,747,120);
+  line([[1092,411],[1116,411],[1116,860],[1092,860]],C.edge,2.5);label('작업 계획',974,746,133);
+  line([[286,978],[286,1018]],C.edge,2.5);line([[860,978],[860,1018]],C.edge,2.5);
+
+  module({x:86,y:342,w:400,h:166,title:'자연어 지시 해석',node:'/rby1_language',detail:'Ollama · Gemma 3 4B',type:'speech'});
+  module({x:626,y:342,w:466,h:166,title:'작업 오케스트레이터',node:'/rby1_task_orchestrator',detail:'순서 · 진행 · 취소 · 최종 결과',type:'task',color:C.teal});
+  module({x:86,y:554,w:400,h:190,title:'관측 기반 공간 메모리',node:'/rby1_semantic_memory',detail:'SemanticMapDB · world 좌표',extra:'관측 시각과 물체·목적지 저장',type:'database'});
+  module({x:626,y:554,w:466,h:190,title:'객체 인식·목표 고정',node:'/rby1_perception_capture',detail:'YOLOE11s · RGB-D → 3D',extra:'동일 프레임 기하 계산 · Freeze',type:'camera',fill:C.blueSoft});
+  module({x:86,y:790,w:400,h:188,title:'경로 계획·주행 참조',node:'Nav2 / 자체 C++ global planner',detail:'구성별 실행 경로 · 주행 참조',extra:'단일 SDK 실행기로 인계',type:'route'});
+  module({x:626,y:790,w:466,h:188,title:'제어권·실행 관리',node:'/rby1_plan_coordinator',detail:'lease · SDK 소유권 잠금',extra:'한 실행기의 시작·정리·결과 관리',type:'lock',color:C.teal,fill:C.tealSoft});
+
+  box(86,1018,1006,154,C.ink,null,20,true);box(108,1040,52,52,'#ffffff12',null,14);icon('chip',118,1049,'#c3e9ee');
+  text('실행 백엔드 · tools',176,1075,29,C.white,700);
+  text('파지 후보 · IK · 경로 검사',110,1128,23,'#dbe8f3',500);
+  text('베이스 + 몸통 Z/yaw + 팔 협응',470,1128,23,'#dbe8f3',500);
+  text('주기 SDK 송신',900,1128,22,'#b3e1e4',500,168);
+  label('새 관측 · 실측 상태 · 접촉·충돌 판정을 사용해 단계 진행',290,1187,690,C.muted,C.soft);
+
+  // Simulator IO runs on the 3090 Ti host, outside the vendor Docker.
+  box(1242,342,496,130,C.blueSoft,C.border,18,true);icon('camera',1264,362,C.blue);
+  text('RGB-D 브리지',1316,389,27,C.ink,700);
+  text('/rby1_rgbd_network_bridge',1266,427,21,C.muted,400,448);
+  text('RGB · Depth · CameraInfo · 메타데이터',1266,455,20,C.text,400,448);
+  box(1242,532,496,130,C.tealSoft,C.border,18,true);icon('task',1264,552,C.teal);
+  text('시뮬레이터 게이트웨이',1316,579,26,C.ink,700,400);
+  text('/rby1_sim_gateway',1266,617,21,C.muted,400);
+  text('장면·접촉 상태 / 그리퍼·렌더 요청',1266,645,20,C.text,400,448);
+
+  box(1220,730,540,460,C.white,'#c6d4e1',20);
+  label('Rainbow Robotics · 제조사 Docker',1244,750,492,C.ink,C.soft);
+  box(1242,804,496,166,'#f7f9fc',C.border,16);
+  text('Isaac Sim',1266,846,29,C.ink,700);text('로봇 · 장면 · 센서 · 접촉 물리',1266,884,22,C.text,400,345);
+  text('고정 RGB-D 카메라 4대',1266,936,21,C.muted,400);
+  robot(1668,872,.62);
+  line([[1490,970],[1490,1042]],C.edge,2.5,{start:true});label('내부 UDP',1510,988,140);
+  box(1242,1042,496,104,C.soft,C.border,16);text('시뮬레이터 SDK 서버',1266,1085,27,C.ink,700);
+  text('동작 명령 ↔ 로봇 상태',1266,1122,22,C.text,500);
+  line([[1738,882],[1774,882],[1774,407],[1738,407]],C.edge,2,{end:true});
+  line([[1774,597],[1738,597]],C.edge,2);label('센서·상태 IO',1460,687,220);
+
+  // Dedicated lanes separate image transport, simulator IO, and SDK control.
+  line([[1242,407],[1156,407],[1156,638],[1092,638]],C.blue,3.3);
+  label('ROS 2 · RGB-D',1138,488,190,C.blue,C.white);
+  line([[1242,597],[1180,597],[1180,1062],[1092,1062]],C.teal,3,{start:true,dash:[7,6]});
+  label('ROS 2 · 상태·요청',1138,688,228,C.teal,C.white);
+  line([[1092,1102],[1242,1102]],C.ink,3.5,{start:true});
+  label('RBY1 SDK · 유선',1110,1190,248,C.ink,C.white);
+
+  ctx.strokeStyle=C.border;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(54,1260);ctx.lineTo(1786,1260);ctx.stroke();
+  line([[60,1292],[110,1292]],C.blue,3,{end:false});text('센서 관측',124,1299,19,C.muted);
+  line([[330,1292],[380,1292]],C.teal,3,{end:false,dash:[7,6]});text('시뮬레이터 상태·요청',394,1299,19,C.muted);
+  line([[730,1292],[780,1292]],C.ink,3.5,{end:false});text('로봇 명령·상태',794,1299,19,C.muted);
+  text('구성별 실행 경로와 검증 범위는 사용자 매뉴얼 참조',1780,1299,18,C.muted,400,700,'right');
+  window.diagramReady=true;
+}
+document.fonts.ready.then(draw);
+document.getElementById('download').addEventListener('click',()=>{
+  const a=document.createElement('a');a.download='rby1-system-architecture.png';a.href=cv.toDataURL('image/png');a.click();
+});
+</script>
+</html>

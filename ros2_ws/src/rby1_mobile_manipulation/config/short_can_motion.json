@@ -1,0 +1,61 @@
+{
+  "descend_timing_provisional": {"time_scale": 4.0},
+  "descend_adaptive_provisional": {
+    "joint_slow_rad": 0.007,
+    "joint_hold_rad": 0.022,
+    "xy_slow_m": 0.0015,
+    "xy_hold_m": 0.0045,
+    "feedback_timeout_s": 0.25,
+    "max_phase_step_s": 0.014,
+    "rate_rise_per_s": 0.4
+  },
+  "ready_return_schedule_candidates": [
+    [
+      0.0,
+      0.5725729605027612,
+      -0.25400063992553207,
+      0.3333125601718676,
+      0.8062038018187937,
+      -0.44282361122112934,
+      -0.9268102224824839,
+      -0.11181245139698207
+    ],
+    [
+      0.0,
+      0.27324682819683765,
+      -0.5162901593347752,
+      -0.05870659684976328,
+      0.6271615872645723,
+      0.3135466210250682,
+      -0.490149880830412,
+      -0.24180740441098286
+    ],
+    [
+      0.0,
+      0.27324682819683765,
+      -0.5162901593347752,
+      -0.05870659684976328,
+      0.6271615872645723,
+      0.3135466210250682,
+      -0.490149880830412,
+      -0.24180740441098286
+    ],
+    [
+      0.0,
+      0.27324682819683765,
+      -0.5162901593347752,
+      -0.05870659684976328,
+      0.6271615872645723,
+      0.3135466210250682,
+      -0.490149880830412,
+      -0.24180740441098286
+    ]
+  ],
+  "source_records": [
+    "verification/frozen_blend_20261023/short_speed_20261103_05/pick_place/plan.json",
+    "verification/frozen_blend_20261023/short_speed_20261103_03/pick_place/plan.json",
+    "verification/frozen_blend_20261023/short_speed_20261103_02/pick_place/plan.json",
+    "verification/frozen_blend_20261023/short_speed_20261103_01/pick_place/plan.json"
+  ],
+  "scope": "Timing seeds only; every interpolated hand/box and torso path is checked again for the current geometry"
+}

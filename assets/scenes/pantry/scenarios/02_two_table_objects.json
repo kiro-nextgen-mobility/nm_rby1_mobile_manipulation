@@ -1,0 +1,122 @@
+{
+  "enabled": true,
+  "source": "sm_semantic_map/config/warehouse_objects.yaml: original table membership; positions adapted to pantry world",
+  "root": "/World/PantryTwoTables",
+  "tables": {
+    "first_table": {
+      "label": "1번 테이블 (로봇 정면)",
+      "prim": "/World/Pantry/Furnishings/table2"
+    },
+    "second_table": {
+      "label": "2번 테이블",
+      "prim": "/World/Pantry/Furnishings/table1"
+    }
+  },
+  "objects": [
+    {
+      "id": "red_can",
+      "table": "first_table",
+      "kind": "can",
+      "xy_m": [
+        5.55,
+        1.83
+      ],
+      "size_m": [
+        0.066,
+        0.066,
+        0.1
+      ],
+      "color": [
+        0.8,
+        0.025,
+        0.02
+      ],
+      "bottom_m": 0.75,
+      "capabilities": [
+        "pick"
+      ],
+      "lying_on_side": true,
+      "fixed_for_perception": false,
+      "collision_model": "native_mesh_convex_hull",
+      "support_height_m": 0.75,
+      "initial_contact_gap_m": 0.0
+    },
+    {
+      "id": "yellow_box",
+      "table": "first_table",
+      "kind": "box",
+      "xy_m": [
+        5.9,
+        1.95
+      ],
+      "size_m": [
+        0.3,
+        0.34,
+        0.16
+      ],
+      "color": [
+        0.95,
+        0.72,
+        0.03
+      ],
+      "bottom_m": 0.752,
+      "capabilities": [
+        "place"
+      ]
+    },
+    {
+      "id": "blue_can",
+      "table": "second_table",
+      "kind": "can",
+      "xy_m": [
+        1.6402304697036743,
+        1.8639929723739623
+      ],
+      "size_m": [
+        0.066,
+        0.066,
+        0.1
+      ],
+      "color": [
+        0.02,
+        0.1,
+        0.8
+      ],
+      "bottom_m": 0.75,
+      "capabilities": [
+        "pick"
+      ],
+      "lying_on_side": true,
+      "fixed_for_perception": false,
+      "collision_model": "native_mesh_convex_hull",
+      "support_height_m": 0.75,
+      "initial_contact_gap_m": 0.0,
+      "lying_yaw_deg": 42.738147865396705
+    },
+    {
+      "id": "pink_box",
+      "table": "second_table",
+      "kind": "box",
+      "xy_m": [
+        1.45,
+        1.6
+      ],
+      "size_m": [
+        0.34,
+        0.3,
+        0.16
+      ],
+      "color": [
+        0.75,
+        0.09,
+        0.45
+      ],
+      "bottom_m": 0.752,
+      "capabilities": [
+        "place"
+      ]
+    }
+  ],
+  "asset_file": "two_table_objects_fixed_base_20261030.usd",
+  "blue_layout_reason": "2026-10-30 user-approved object placement adjustment for fixed attained post-red-place base; no automatic base realignment."
+}

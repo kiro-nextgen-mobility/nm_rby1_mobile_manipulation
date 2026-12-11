@@ -1,0 +1,18 @@
+{
+  "carry_multiplier": 1.5,
+  "dock_speed_m_s": 0.12,
+  "departure_blend": true,
+  "actual_route_heading": true,
+  "place_rim_clearance_m": 0.13,
+  "torso_drop_m": 0.025,
+  "study_scope": "two_commands",
+  "smooth_phase_clock": true,
+  "preplan_docking": true,
+  "force_computation_hz": 500,
+  "unified_motion_speed": true,
+  "navigation_backend": "nav2",
+  "curved_departure": true,
+  "reject_extra_winding": true,
+  "forward_only_transit": true,
+  "render_hz": 15
+}

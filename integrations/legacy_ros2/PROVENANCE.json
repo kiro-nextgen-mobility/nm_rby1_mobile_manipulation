@@ -1,0 +1,167 @@
+{
+  "purpose": "Existing natural-language parser and semantic spatial-memory integration dependencies. The file hashes identify the original workspace copies. Local changes from a separately archived source overlay have their own hashes. Only the parser and storage are needed for the demo. Optional upstream ROS nodes retain their original dependencies.",
+  "packages": [
+    {
+      "package": "sm_natural_language_task",
+      "source_path": "../ros2_ws/src/sm_natural_language_task",
+      "source_record": "Existing user workspace ROS2 package, copied without source changes",
+      "license_declared_in_package_xml": "MIT",
+      "standalone_license_file_found": false,
+      "files": [
+        {
+          "path": "package.xml",
+          "sha256": "cf88d52add3d9988fb2d5698084ac5ca3c39d2aa91d68bba37a2921003d54671",
+          "local_overlay": {
+            "source_record": "Publication contact metadata cleanup, 2026-12-11",
+            "sha256": "9430d4fe96d8542abf4ec7ce04d6f4569f70d05ee486740392e503ec37cafc27"
+          }
+        },
+        {
+          "path": "resource/sm_natural_language_task",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "setup.cfg",
+          "sha256": "4995fd1c9c18f47ca68ce751547c7d5ef4e00e8047c6f7928bc5eb97003ac2ea"
+        },
+        {
+          "path": "setup.py",
+          "sha256": "09049c560fd5ffb030bc9dfade49e5291135fd58c579539f45143ed572e3e8c9",
+          "local_overlay": {
+            "source_record": "Publication license notice installation, 2026-12-11; existing MIT grant retained with rights-holder confirmation",
+            "sha256": "c2f7ae29583af0d34f60dfea20d31131cce3e8c660adf09323b3f4a30402a038"
+          },
+          "previous_local_overlays": [
+            {
+              "source_record": "Publication contact metadata cleanup, 2026-12-11",
+              "sha256": "dbe0f98e0a1080b918f6a9f7c1577025cbed225f6cb7e7f2e16a013a2c8b6870"
+            }
+          ]
+        },
+        {
+          "path": "sm_natural_language_task/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "sm_natural_language_task/natural_language_task_console.py",
+          "sha256": "fd43c1fbf3b6644fe779f6b23634383727feb301c241a3e751e890469b081078"
+        },
+        {
+          "path": "sm_natural_language_task/natural_language_task_parser.py",
+          "sha256": "73271dede7235ddc6b86b4379d0f1156975eaa602fa72895b7024fc8cb34da8d",
+          "local_overlay": {
+            "source_record": "RBY1 Task Contract v0.3.0 source overlay, 2026-11-11",
+            "archive_sha256": "a3fb3a7e5975d0b9ab9e65ce6390def058d8e3678b20bd1429e2cf891b020b82",
+            "sha256": "385adaa1ca60fe8a29b1b5457adb862d6363945ccf856bfabc20c71c3e3f570b"
+          }
+        }
+      ],
+      "current_distribution_license_file": "LICENSE",
+      "publication_added_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "21bd244f5d4a12c317653dc0427be610eeeeb6d3f63a46eb858fe84d803a507c"
+        }
+      ]
+    },
+    {
+      "package": "sm_semantic_map",
+      "source_path": "../ros2_ws/src/sm_semantic_map",
+      "source_record": "Existing user workspace ROS2 package, copied without source changes",
+      "license_declared_in_package_xml": "MIT",
+      "standalone_license_file_found": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "dff2e78418c64d015fd78e21656ca3d48ce490bd18e65f7099478433ae9a0f33"
+        },
+        {
+          "path": "config/warehouse_objects.yaml",
+          "sha256": "2073c290200e7224f6e215ff44ff7f835410097ef4e06d6eb536a5bd81e46ff7"
+        },
+        {
+          "path": "package.xml",
+          "sha256": "6a3eb0397aa9fb2be6012cabf2b077ac3e348b3faa673d31c4a4f0fb76602bbe",
+          "local_overlay": {
+            "source_record": "Publication contact metadata cleanup, 2026-12-11",
+            "sha256": "f7171dee1cd05ba9d3d3686d34fb220ea6759dc6824edf66125dcea8a3421ff2"
+          }
+        },
+        {
+          "path": "resource/sm_semantic_map",
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "path": "setup.cfg",
+          "sha256": "05454c354e70ec92b2cb2fc81d09f328eef110b0969d47fed55c3874c2e1feb7"
+        },
+        {
+          "path": "setup.py",
+          "sha256": "0d501db8f77aa336b6db0a77cd7112cefe393b1f94655140b214c49cf6da8cec",
+          "local_overlay": {
+            "source_record": "Publication license notice installation, 2026-12-11; existing MIT grant retained with rights-holder confirmation",
+            "sha256": "498a7c38d4fab2e842de59a3161ce981870f6e8a592debbbb345251ede0ab7aa"
+          },
+          "previous_local_overlays": [
+            {
+              "source_record": "Publication contact metadata cleanup, 2026-12-11",
+              "sha256": "a4ea542f8043a000afd02cfd8ef14c8975ad61b6217ffcbbccd945484299eefc"
+            }
+          ]
+        },
+        {
+          "path": "sm_semantic_map/__init__.py",
+          "sha256": "681f30eeb25a0a24b9a8cbbcfa5fa59aa17dc5baf382f8c3522600543659085b"
+        },
+        {
+          "path": "sm_semantic_map/geometry.py",
+          "sha256": "4f093fc1536d0b17c74dae8fa6df507ddc470689271a62aab7f30d6c83070995"
+        },
+        {
+          "path": "sm_semantic_map/position_collector.py",
+          "sha256": "c2e727ddda296f89d15d7c213d3e31ed8e0b4903af8ab7560abe5ffbcf812bbd"
+        },
+        {
+          "path": "sm_semantic_map/semantic_db.py",
+          "sha256": "ddc461a5026ee524468d9892aa5386d68395e879f3ae9cd66be786a7afd2b184"
+        },
+        {
+          "path": "sm_semantic_map/semantic_map_server.py",
+          "sha256": "fa473c7ec608315f8dc326ff52a55bddbdfc7f4442b3b5190af6948c78b77ec1"
+        },
+        {
+          "path": "sm_semantic_map/semantic_marker_publisher.py",
+          "sha256": "db0839ca59e370f105db8f61800a45784ab85830ad1ae72027fe27b82fafbe0c"
+        }
+      ],
+      "current_distribution_license_file": "LICENSE",
+      "publication_added_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "21bd244f5d4a12c317653dc0427be610eeeeb6d3f63a46eb858fe84d803a507c"
+        }
+      ]
+    }
+  ],
+  "publication_metadata_edits": {
+    "date": "2026-12-11",
+    "scope": "Current distribution license metadata and installation notices only; source algorithms, original source hashes and earlier metadata overlays are preserved."
+  },
+  "distribution_scope": "Runtime sources, original attribution and license declarations retained; development test files are excluded from this distribution.",
+  "license_notice": {
+    "path": "../../THIRD_PARTY_NOTICES.md",
+    "license_text": "../../LICENSES/MIT.txt",
+    "scope": "The project rights holder confirmed authority to publish both original packages. The existing MIT grant is retained. Standalone license files and a project-contributor copyright notice have been supplied for this distribution; original source absence and hashes remain recorded above."
+  },
+  "publication_license_confirmation": {
+    "date": "2026-12-11",
+    "authority": "Explicit project rights-holder confirmation",
+    "copyright_notice": "Copyright (c) 2026 RBY1 Project contributors",
+    "license": "MIT",
+    "scope": "Both bundled original packages and the backend copies installed by rby1_language and rby1_semantic_memory."
+  },
+  "previous_publication_metadata_edits": {
+    "date": "2026-12-11",
+    "scope": "Maintainer contact fields and workstation path redaction only; authorship and license notices retained. Original source hashes remain below, and local_overlay hashes identify the published metadata edits."
+  }
+}

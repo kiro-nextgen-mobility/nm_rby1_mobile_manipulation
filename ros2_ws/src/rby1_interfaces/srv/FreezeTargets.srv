@@ -1,0 +1,9 @@
+string task_id
+string pick_object_id
+string place_object_id
+float64 max_observation_age_s
+---
+bool success
+rby1_interfaces/TaskTargets targets
+string error_code
+string message

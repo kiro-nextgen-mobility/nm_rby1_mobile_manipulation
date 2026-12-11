@@ -1,0 +1,11 @@
+{
+  "grasp_pitch_bias_deg": 35.0,
+  "grasp_pitch_min_deg": 45.0,
+  "grasp_pitch_max_deg": 75.0,
+  "grasp_min_horizontal_distance_m": 0.08,
+  "description": "Open-hand preference: approach from above at a 45\u201375 degree downward tilt, adjusted by shoulder-relative target height. Retain the neutral grasp roll to avoid excessive wrist twisting. No automatic finger closing.",
+  "grasp_orientation_full_speed_lag_m": 0.01,
+  "grasp_orientation_stop_lag_m": 0.04,
+  "orientation_reference_speed_rad_s": 0.1,
+  "orientation_reference_acceleration_rad_s2": 0.2
+}

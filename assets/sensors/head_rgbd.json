@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "parent_link": "link_head_2",
+  "offset_m": [
+    0.06,
+    0.0,
+    0.02
+  ],
+  "downward_pitch_deg": 15.0,
+  "resolution_wh": [
+    640,
+    480
+  ],
+  "tick_rate_hz": 30.0,
+  "clipping_range_m": [
+    0.03,
+    20.0
+  ],
+  "default_robot_view": true,
+  "note": "NVIDIA Isaac RealSense D455 asset attached to head link; ideal RGB-aligned depth, not stereo reconstruction or hardware calibration.",
+  "visual_asset": "realsense_d455/rsd455.usd",
+  "native_camera": "RSD455/Camera_OmniVision_OV9782_Color",
+  "stream_enabled": false
+}

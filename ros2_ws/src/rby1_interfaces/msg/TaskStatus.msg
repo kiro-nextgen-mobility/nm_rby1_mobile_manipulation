@@ -1,0 +1,10 @@
+std_msgs/Header header
+string task_id
+string execution_id
+string phase
+float32 progress
+string active_module
+string error_code
+string detail
+bool holding_object
+bool motion_active
